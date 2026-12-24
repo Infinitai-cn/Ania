@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="description" content="AniaPRO End User License Agreement — Apple's Standard EULA together with Infinitai's supplementary terms for the Mac App Store edition of Ania.">
+  <title>End User License Agreement — AniaPRO</title>
+  <style>
+    :root {
+      --ink: #f2f4f3;
+      --ink-soft: #c0c7c9;
+      --ink-muted: #879297;
+      --espresso: #0b0f14;
+      --surface: #141c24;
+      --gold: #d7a94a;
+      --gold-bright: #f0c86b;
+      --projector: #64c7c9;
+      --line: rgba(220, 230, 232, .14);
+      --line-strong: rgba(220, 230, 232, .28);
+      --font: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Iowan Old Style", Baskerville, "Times New Roman", Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--espresso);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 86% 4%, rgba(100, 199, 201, .10), transparent 26rem),
+        radial-gradient(circle at 2% 34%, rgba(228, 107, 75, .07), transparent 30rem),
+        var(--espresso);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(240, 200, 107, .35);
+      transition: border-color .2s, color .2s;
+    }
+
+    a:hover {
+      border-bottom-color: var(--gold-bright);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      background: rgba(9, 13, 18, .82);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      backdrop-filter: blur(18px) saturate(1.2);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      width: min(1040px, 100% - 2.5rem);
+      height: 68px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 0;
+      font-size: 1.1rem;
+      font-weight: 650;
+      letter-spacing: -.02em;
+    }
+
+    .brand-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold-bright);
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .2rem;
+      justify-content: flex-end;
+    }
+
+    .top-nav a {
+      padding: .42rem .8rem;
+      border-radius: 999px;
+      border-bottom: 0;
+      color: var(--ink-soft);
+      font-size: .86rem;
+      font-weight: 500;
+    }
+
+    .top-nav a:hover {
+      color: var(--ink);
+      background: rgba(242, 244, 243, .07);
+    }
+
+    .top-nav a[aria-current="page"] {
+      color: var(--gold-bright);
+      background: rgba(215, 169, 74, .1);
+    }
+
+    main {
+      width: min(820px, 100% - 2.5rem);
+      margin: 0 auto;
+      padding: 8rem 0 4.5rem;
+    }
+
+    .kicker {
+      margin: 0;
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 650;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: .7rem 0 0;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 650;
+      line-height: 1.05;
+      letter-spacing: -.04em;
+    }
+
+    h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold-bright);
+      letter-spacing: -.02em;
+    }
+
+    .meta {
+      margin: 1.6rem 0 0;
+      padding: 1.1rem 1.3rem;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(20, 28, 36, .5);
+      display: grid;
+      gap: .35rem;
+      font-size: .86rem;
+      color: var(--ink-soft);
+    }
+
+    .meta div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .meta dt {
+      flex: none;
+      min-width: 9.5rem;
+      color: var(--ink-muted);
+      font-size: .72rem;
+      font-weight: 650;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding-top: .12rem;
+    }
+
+    .meta dd {
+      margin: 0;
+      flex: 1;
+      min-width: 12rem;
+    }
+
+    .lede {
+      margin: 2rem 0 0;
+      font-size: 1.08rem;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .callout {
+      margin: 1.8rem 0 0;
+      padding: 1.25rem 1.4rem;
+      border: 1px solid rgba(215, 169, 74, .32);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px 18px 18px 6px;
+      background: rgba(215, 169, 74, .07);
+      color: var(--ink-soft);
+      font-size: .95rem;
+    }
+
+    .callout strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    h2 {
+      margin: 2.9rem 0 0;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--line);
+      font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+      font-weight: 650;
+      line-height: 1.25;
+      letter-spacing: -.02em;
+    }
+
+    h2 .num {
+      display: inline-block;
+      margin-right: .55rem;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: .9rem 0 0;
+      color: var(--ink-soft);
+    }
+
+    ul {
+      margin: .9rem 0 0;
+      padding-left: 1.25rem;
+      color: var(--ink-soft);
+    }
+
+    li {
+      margin-top: .5rem;
+      padding-left: .2rem;
+    }
+
+    li::marker {
+      color: var(--gold);
+    }
+
+    li strong,
+    p strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: .88em;
+      color: var(--ink);
+      background: rgba(242, 244, 243, .07);
+      padding: .08rem .32rem;
+      border-radius: 5px;
+    }
+
+    .divider {
+      margin: 2.8rem 0 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .site-footer {
+      width: min(1040px, 100% - 2.5rem);
+      margin: 0 auto;
+      padding: 1.6rem 0 2.4rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--ink-muted);
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+
+    .site-footer p {
+      margin: 0;
+      color: inherit;
+    }
+
+    .footer-identity p + p {
+      margin-top: .2rem;
+      font-size: .76rem;
+      opacity: .85;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem 1.1rem;
+    }
+
+    .footer-links a {
+      color: var(--ink-muted);
+      border-bottom: 0;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding-top: 6.5rem;
+      }
+
+      .top-nav a {
+        padding: .35rem .55rem;
+        font-size: .8rem;
+      }
+
+      .meta dt {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Ania help home">
+        <span>Ania</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <nav class="top-nav" aria-label="Site">
+        <a href="index.html">Help</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="eula.html" aria-current="page">EULA</a>
+        <a href="https://github.com/Infinitai-cn/Ania" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Legal</p>
+    <h1>End User License <em>Agreement</em></h1>
+
+    <dl class="meta">
+      <div><dt>Last updated</dt><dd>24 December 2026</dd></div>
+      <div><dt>Applies to</dt><dd>AniaPRO for macOS, distributed through the Mac App Store</dd></div>
+      <div><dt>Licensor</dt><dd>Infinitai 英芬妮迪科技有限公司, 广州市天河区荷光路137号103房A309房, Guangzhou, China</dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:contact@infinitai.studio">contact@infinitai.studio</a></dd></div>
+    </dl>
+
+    <p class="lede">This End User License Agreement ("Agreement") is a legal agreement between you and Infinitai 英芬妮迪科技有限公司 ("Infinitai", "we", "us") for AniaPRO. By downloading, installing or using AniaPRO, you agree to this Agreement. If you do not agree, do not install or use AniaPRO.</p>
+
+    <div class="callout">
+      <strong>AniaPRO is licensed, not sold.</strong> It is distributed through the Mac App Store, so Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noreferrer">Licensed Application End User License Agreement</a> (the "Standard EULA") applies to your use of AniaPRO together with the supplementary terms below. If these supplementary terms conflict with the Standard EULA, the Standard EULA controls to the extent of the conflict.
+    </div>
+
+    <h2><span class="num">1</span>Licence grant</h2>
+    <p>Subject to this Agreement, the Standard EULA and the Mac App Store Usage Rules, Infinitai grants you a personal, limited, non-exclusive, non-transferable licence to install and use AniaPRO on Apple-branded devices that you own or control, for your own personal or commercial creative work.</p>
+
+    <h2><span class="num">2</span>Your work stays yours</h2>
+    <p><strong>Scenes, arrangements, renders, exported PNG stills, MP4 sequences and any other output you create with AniaPRO ("Output") belong to you.</strong> You may use, publish, broadcast, sell and license Output for any lawful purpose, commercial or non-commercial, without royalty or attribution to Infinitai.</p>
+    <p>Models and other third-party assets you import into AniaPRO, or that ship with it, remain subject to their own licences and credits; those terms continue to apply to your use of those assets. A credit to a 3D artist for a free model is a request from that artist — check the licence file that travels with the model.</p>
+
+    <h2><span class="num">3</span>Restrictions</h2>
+    <p>Except as expressly permitted by this Agreement, the Standard EULA or applicable law, you may not:</p>
+    <ul>
+      <li>copy, redistribute, sublicense, sell, rent, lease, lend or otherwise make AniaPRO available to any third party, except as the Mac App Store Usage Rules allow;</li>
+      <li>extract, redistribute or sell the models, textures, HDRIs, demo scenes, help content or other assets bundled with AniaPRO as standalone files or as part of a competing asset library;</li>
+      <li>reverse engineer, decompile or disassemble AniaPRO, or attempt to derive its source code, except to the extent permitted by mandatory law or by the licence of an open-source component;</li>
+      <li>remove, obscure or alter any proprietary notice, credit or licence file included in AniaPRO;</li>
+      <li>use AniaPRO in violation of any applicable law or regulation.</li>
+    </ul>
+
+    <h2><span class="num">4</span>Third-party assets and services</h2>
+    <p>AniaPRO bundles third-party models, textures, HDRIs and other assets under their own licences, listed in the app's credits and in the help manual's Open-source credits. Those licences continue to govern your use of those assets.</p>
+    <p>AniaPRO contains no AI provider integration. If you send Output from AniaPRO to a third-party service yourself, the terms of that service apply between you and that service, not between you and Infinitai.</p>
+
+    <h2><span class="num">5</span>Privacy</h2>
+    <p>AniaPRO contains no telemetry and does not collect data about you. Our <a href="privacy.html">Privacy Policy</a> explains what the app does — and does not do — with your data.</p>
+
+    <h2><span class="num">6</span>Updates and support</h2>
+    <p>Apple may make updates to AniaPRO available through the Mac App Store. This Agreement governs any update unless the update is accompanied by its own terms. Infinitai provides support on a reasonable-effort basis through the contact details below; Apple has no obligation to furnish maintenance or support services for AniaPRO.</p>
+
+    <h2><span class="num">7</span>No warranty</h2>
+    <p>To the extent permitted by applicable law, AniaPRO is provided "as is" and "as available", without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, accuracy and non-infringement. You are responsible for keeping backups of your work: AniaPRO does not autosave scenes, and work can be lost. Nothing in this Agreement excludes or limits rights you have under mandatory consumer law in your place of residence.</p>
+
+    <h2><span class="num">8</span>Limitation of liability</h2>
+    <p>To the extent permitted by applicable law, Infinitai is not liable for indirect, incidental, special, consequential or punitive damages, or for loss of profits, revenue, data or work, arising out of or related to your use of or inability to use AniaPRO. Nothing in this Agreement limits liability that cannot be limited by law.</p>
+
+    <h2><span class="num">9</span>Termination</h2>
+    <p>This Agreement is effective until terminated. It terminates automatically if you breach it, and you may terminate it at any time by deleting AniaPRO. Sections 2, 3, 7, 8, 10 and 11 survive termination.</p>
+
+    <h2><span class="num">10</span>Apple as third-party beneficiary</h2>
+    <p>You acknowledge that Apple, and Apple's subsidiaries, are third-party beneficiaries of this Agreement, and that upon your acceptance of this Agreement Apple will have the right (and will be deemed to have accepted the right) to enforce this Agreement against you as a third-party beneficiary.</p>
+
+    <h2><span class="num">11</span>Governing law</h2>
+    <p>These supplementary terms are governed by the laws of the People's Republic of China, without regard to its conflict-of-law rules and without prejudice to the mandatory consumer protections of your place of residence. The Standard EULA is governed by its own terms.</p>
+
+    <h2><span class="num">12</span>Contact</h2>
+    <p>Questions about this Agreement can be sent to <a href="mailto:contact@infinitai.studio">contact@infinitai.studio</a>, or by post to Infinitai 英芬妮迪科技有限公司, 广州市天河区荷光路137号103房A309房, Guangzhou, China. You can also raise them at <a href="https://github.com/Infinitai-cn/Ania/issues" target="_blank" rel="noreferrer">github.com/Infinitai-cn/Ania/issues</a>.</p>
+
+    <div class="callout">
+      <strong>AniaCE is not covered by this Agreement.</strong> AniaCE is a separate, free, open-source edition distributed through GitHub under its own licence — see the repository's licence file at <a href="https://github.com/Infinitai-cn/Ania" target="_blank" rel="noreferrer">github.com/Infinitai-cn/Ania</a>.
+    </div>
+
+    <hr class="divider">
+    <p>See also: <a href="privacy.html">Privacy Policy</a> · <a href="index.html">Ania Help</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>© 2026 Infinitai 英芬妮迪科技有限公司 · Ania</p>
+      <p>广州市天河区荷光路137号103房A309房 · Guangzhou, China</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Help</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="eula.html">EULA</a>
+      <a href="https://github.com/Infinitai-cn/Ania" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
