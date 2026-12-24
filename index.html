@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0f14">
-  <meta name="description" content="Ania3D is a digital 3D filming stage for AI filmmakers. Direct the shot, generate images and video, light the scene, and export cinematic frames and sequences.">
+  <meta name="description" content="Ania is a digital 3D filming stage for AI filmmakers. Direct the shot in a real 3D scene, light it like a set, path-trace it, then generate the image or video from the frame you designed. Two editions: AniaCE, free and open source, and AniaPRO, the full effects stage on the Mac App Store.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ania3D — The digital 3D filming stage for AI filmmakers">
-  <meta property="og:description" content="Direct the shot. Generate the image. Animate the frame. Export the film.">
+  <meta property="og:title" content="Ania — The digital 3D filming stage for AI filmmakers">
+  <meta property="og:description" content="Direct the shot. Generate the film. Two editions: AniaCE, free and open source, and AniaPRO, the full effects stage.">
   <meta property="og:image" content="https://raw.githubusercontent.com/Infinitai-cn/Ania/main/AppIcon.iconset/icon_512x512@2x.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ania3D — The digital 3D filming stage for AI filmmakers">
+  <meta name="twitter:title" content="Ania — The digital 3D filming stage for AI filmmakers">
   <meta name="twitter:description" content="A controllable 3D stage where AI image and video generation meet cinematography.">
-  <title>Ania3D — The digital 3D filming stage for AI filmmakers</title>
+  <title>Ania — The digital 3D filming stage for AI filmmakers</title>
   <link rel="icon" type="image/png" href="AppIcon.iconset/icon_256x256.png">
   <script>document.documentElement.classList.add('js');</script>
   <style>
@@ -21,33 +21,29 @@
       --ink-soft: #c0c7c9;
       --ink-muted: #879297;
       --espresso: #0b0f14;
+      --void: #070b10;
       --surface: #141c24;
       --surface-raised: #1d2933;
       --surface-soft: #263542;
       --gold: #d7a94a;
       --gold-bright: #f0c86b;
-      --cream: #f2f4f3;
       --terracotta: #e46b4b;
       --projector: #64c7c9;
-      --void: #070b10;
-      --line: rgba(220, 230, 232, .15);
-      --line-strong: rgba(220, 230, 232, .3);
-      --projector-soft: rgba(100, 199, 201, .15);
-      --projector-line: rgba(100, 199, 201, .38);
-      --white-faint: rgba(242, 244, 243, .07);
-      --white-line: rgba(242, 244, 243, .12);
-      --white-glass: rgba(242, 244, 243, .04);
-      --white-glass-strong: rgba(242, 244, 243, .07);
-      --steel-glass: rgba(20, 28, 36, .82);
-      --steel-glass-strong: rgba(29, 41, 51, .9);
+      --line: rgba(220, 230, 232, .14);
+      --line-strong: rgba(220, 230, 232, .28);
       --max-width: 1240px;
       --radius-lg: 28px;
-      --radius-md: 18px;
-      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
       --ease: cubic-bezier(.22, .8, .24, 1);
+      --font: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Iowan Old Style", Baskerville, "Times New Roman", Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -60,219 +56,151 @@
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(circle at 82% 4%, rgba(100, 199, 201, .12), transparent 26rem),
-        radial-gradient(circle at 4% 38%, rgba(228, 107, 75, .10), transparent 30rem),
+        radial-gradient(circle at 84% 6%, rgba(100, 199, 201, .10), transparent 28rem),
+        radial-gradient(circle at 2% 42%, rgba(228, 107, 75, .08), transparent 32rem),
         var(--espresso);
-      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--font);
+      font-size: 16px;
       line-height: 1.5;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    body::before {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      content: "";
-      opacity: .15;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
-      mix-blend-mode: soft-light;
-    }
-
-    ::selection {
-      color: var(--espresso);
-      background: var(--gold-bright);
+    img,
+    video,
+    svg {
+      display: block;
+      max-width: 100%;
     }
 
     a {
       color: inherit;
-      text-decoration: none;
-    }
-
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
     }
 
     button {
       font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 3px;
     }
 
     .skip-link {
-      position: fixed;
-      top: .75rem;
-      left: .75rem;
-      z-index: 100;
-      padding: .65rem .9rem;
-      color: var(--espresso);
-      background: var(--gold-bright);
-      border-radius: .55rem;
-      transform: translateY(-160%);
-      transition: transform .2s ease;
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 200;
+      padding: .7rem 1rem;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #15110a;
+      font-weight: 650;
+      text-decoration: none;
+      transition: top .2s var(--ease);
     }
 
     .skip-link:focus {
-      transform: translateY(0);
+      top: 1rem;
     }
 
-    .page-wrap {
-      width: min(calc(100% - 3rem), var(--max-width));
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ---------- Header ---------- */
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 90;
+      border-bottom: 1px solid transparent;
+      transition: background .3s var(--ease), border-color .3s var(--ease), backdrop-filter .3s var(--ease);
+    }
+
+    .site-header.is-scrolled,
+    .site-header.menu-open {
+      background: rgba(9, 13, 18, .82);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      backdrop-filter: blur(18px) saturate(1.2);
+      border-bottom-color: var(--line);
+    }
+
+    .header-inner {
+      width: min(var(--max-width), 100% - 2.5rem);
+      height: 72px;
       margin: 0 auto;
-    }
-
-    .topbar {
-      position: relative;
-      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 86px;
-      border-bottom: 1px solid var(--line);
+      gap: 1rem;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: .8rem;
-      font-weight: 700;
-      letter-spacing: -.04em;
+      gap: .65rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.16rem;
+      font-weight: 650;
+      letter-spacing: -.02em;
     }
 
-    .brand-mark {
-      display: grid;
-      width: 38px;
-      height: 38px;
-      place-items: center;
-      overflow: hidden;
-      border: 1px solid var(--projector-line);
-      border-radius: 12px;
-      background: linear-gradient(145deg, #263542, #0b0f14);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .45);
     }
 
-    .brand-mark img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .brand-name {
-      font-size: 1.15rem;
-    }
-
-    .brand-name span {
-      color: var(--gold-bright);
+    .brand-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold-bright);
     }
 
     .nav {
       display: flex;
       align-items: center;
-      gap: 1.7rem;
-      color: var(--ink-soft);
-      font-size: .84rem;
+      gap: .15rem;
     }
 
     .nav a {
-      position: relative;
-      transition: color .2s ease;
+      padding: .5rem .85rem;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: color .2s, background .2s;
     }
 
-    .nav a::after {
-      position: absolute;
-      right: 0;
-      bottom: -.55rem;
-      left: 0;
-      height: 1px;
-      content: "";
-      background: var(--gold-bright);
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform .25s var(--ease);
-    }
-
-    .nav a:hover,
-    .nav a:focus-visible {
+    .nav a:hover {
       color: var(--ink);
+      background: rgba(242, 244, 243, .07);
     }
 
-    .nav a:hover::after,
-    .nav a:focus-visible::after {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
-
-    .top-actions {
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: .6rem;
+      gap: .5rem;
     }
 
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: .55rem;
-      min-height: 44px;
-      padding: .7rem 1rem;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      font-size: .82rem;
-      font-weight: 700;
-      letter-spacing: -.01em;
-      line-height: 1;
-      transition: transform .25s var(--ease), border-color .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
-    }
-
-    .button:hover,
-    .button:focus-visible {
-      transform: translateY(-2px);
-    }
-
-    .button:focus-visible,
-    .nav a:focus-visible,
-    .brand:focus-visible,
-    .footer-link:focus-visible {
-      outline: 2px solid var(--gold-bright);
-      outline-offset: 4px;
-    }
-
-    .button-primary {
-      color: var(--espresso);
-      background: var(--gold-bright);
-      box-shadow: 0 12px 28px rgba(240, 200, 107, .18);
-    }
-
-    .button-primary:hover,
-    .button-primary:focus-visible {
-      background: #f7d889;
-      box-shadow: 0 16px 34px rgba(240, 200, 107, .28);
-    }
-
-    .button-secondary {
-      color: var(--ink);
-      border-color: var(--line-strong);
-      background: var(--white-glass);
-    }
-
-    .button-secondary:hover,
-    .button-secondary:focus-visible {
-      border-color: var(--projector-line);
-      background: var(--projector-soft);
-    }
-
-    .button-quiet {
-      min-height: 38px;
-      padding: .55rem .8rem;
-      color: var(--ink-soft);
-      border-color: var(--line);
-      background: transparent;
-    }
-
-    .button-quiet:hover,
-    .button-quiet:focus-visible {
-      color: var(--ink);
-      border-color: var(--line-strong);
-      background: var(--white-glass-strong);
+    .header-actions .btn {
+      padding: .62rem 1.05rem;
+      font-size: .86rem;
     }
 
     .menu-toggle {
@@ -280,1043 +208,1340 @@
       width: 42px;
       height: 42px;
       padding: 0;
-      color: var(--ink);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--line);
       border-radius: 12px;
-      background: transparent;
+      background: rgba(20, 28, 36, .55);
       cursor: pointer;
+      align-items: center;
+      justify-content: center;
     }
 
     .menu-toggle span,
-    .menu-toggle::before,
-    .menu-toggle::after {
+    .menu-toggle span::before,
+    .menu-toggle span::after {
       display: block;
-      width: 18px;
-      height: 1px;
-      margin: 4px auto;
+      width: 16px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform .25s var(--ease), opacity .2s;
+    }
+
+    .menu-toggle span {
+      position: relative;
+    }
+
+    .menu-toggle span::before,
+    .menu-toggle span::after {
       content: "";
-      background: currentColor;
-      transition: transform .2s ease, opacity .2s ease;
+      position: absolute;
+      left: 0;
+    }
+
+    .menu-toggle span::before {
+      top: -5px;
+    }
+
+    .menu-toggle span::after {
+      top: 5px;
     }
 
     .menu-toggle[aria-expanded="true"] span {
-      opacity: 0;
+      background: transparent;
     }
 
-    .menu-toggle[aria-expanded="true"]::before {
+    .menu-toggle[aria-expanded="true"] span::before {
       transform: translateY(5px) rotate(45deg);
     }
 
-    .menu-toggle[aria-expanded="true"]::after {
+    .menu-toggle[aria-expanded="true"] span::after {
       transform: translateY(-5px) rotate(-45deg);
     }
 
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
-      gap: clamp(2.5rem, 7vw, 7rem);
+    /* ---------- Buttons ---------- */
+
+    .btn {
+      display: inline-flex;
       align-items: center;
-      min-height: 720px;
-      padding: 7.5rem 0 8rem;
+      justify-content: center;
+      gap: .55rem;
+      padding: .9rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .25s var(--ease), background .25s, border-color .25s, box-shadow .25s, color .25s;
     }
 
-    .eyebrow,
-    .section-kicker {
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      color: #15110a;
+      background: linear-gradient(135deg, #f6d98f, var(--gold) 55%, #c9973a);
+      box-shadow: 0 12px 34px rgba(215, 169, 74, .26), inset 0 1px 0 rgba(255, 255, 255, .45);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 16px 40px rgba(215, 169, 74, .34), inset 0 1px 0 rgba(255, 255, 255, .5);
+    }
+
+    .btn-teal {
+      color: #06181a;
+      background: linear-gradient(135deg, #a6ecee, var(--projector) 55%, #3fa8aa);
+      box-shadow: 0 12px 34px rgba(100, 199, 201, .22), inset 0 1px 0 rgba(255, 255, 255, .4);
+    }
+
+    .btn-teal:hover {
+      box-shadow: 0 16px 40px rgba(100, 199, 201, .3), inset 0 1px 0 rgba(255, 255, 255, .45);
+    }
+
+    .btn-glass {
+      color: var(--ink);
+      background: rgba(20, 28, 36, .52);
+      border-color: rgba(242, 244, 243, .24);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(29, 41, 51, .82);
+      border-color: rgba(242, 244, 243, .42);
+    }
+
+    .btn-ghost {
+      color: var(--ink-soft);
+    }
+
+    .btn-ghost:hover {
+      color: var(--ink);
+    }
+
+    .arrow {
+      font-size: .9em;
+      opacity: .8;
+    }
+
+    /* ---------- Hero ---------- */
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      min-height: 580px;
+      max-height: 94vh;
+      overflow: hidden;
+      background: var(--void);
+      display: flex;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-fallback {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 118%, rgba(215, 169, 74, .26), transparent 58%),
+        radial-gradient(circle at 16% 12%, rgba(100, 199, 201, .17), transparent 42%),
+        radial-gradient(circle at 86% 26%, rgba(228, 107, 75, .15), transparent 40%),
+        linear-gradient(180deg, #0a1119 0%, #0e1721 52%, #070b10 100%);
+    }
+
+    .hero-fallback::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+      background-size: 76px 76px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 55%, #000 10%, transparent 76%);
+      mask-image: radial-gradient(ellipse at 50% 55%, #000 10%, transparent 76%);
+    }
+
+    .hero-fallback::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 4px);
+      mix-blend-mode: overlay;
+    }
+
+    .hero-fallback-tag {
+      position: absolute;
+      right: 1.4rem;
+      bottom: 1.4rem;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .45rem .85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 244, 243, .22);
+      background: rgba(7, 11, 16, .74);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: var(--ink-soft);
+      font-family: var(--mono);
+      font-size: .68rem;
+      letter-spacing: .02em;
+    }
+
+    .hero-fallback-tag[hidden] {
+      display: none;
+    }
+
+    .hero-fallback-tag i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      box-shadow: 0 0 10px var(--terracotta);
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: transparent;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 60%, rgba(7, 11, 16, 0) 40%, rgba(7, 11, 16, .5) 100%),
+        linear-gradient(180deg, rgba(7, 11, 16, .8) 0%, rgba(7, 11, 16, .22) 24%, rgba(7, 11, 16, .1) 46%, rgba(7, 11, 16, .6) 74%, rgba(7, 11, 16, .96) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      width: min(var(--max-width), 100% - 2.5rem);
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      padding: 7rem 0 clamp(2.4rem, 5.5vw, 4.2rem);
+    }
+
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: .6rem;
+      padding: .42rem .95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 200, 107, .32);
+      background: rgba(11, 15, 20, .42);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
       color: var(--gold-bright);
       font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .16em;
-      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: .2em;
       text-transform: uppercase;
     }
 
-    .eyebrow::before,
-    .section-kicker::before {
-      display: block;
-      width: 26px;
-      height: 1px;
+    .eyebrow::before {
       content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
       background: var(--gold-bright);
+      box-shadow: 0 0 12px var(--gold-bright);
     }
 
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-weight: 700;
-      letter-spacing: -.055em;
-    }
-
-    h1 {
-      max-width: 720px;
-      margin: 1.4rem 0 1.35rem;
-      font-size: clamp(3.5rem, 7vw, 6.7rem);
-      line-height: .93;
-    }
-
-    h1 em {
-      color: var(--gold-bright);
-      font-family: Iowan Old Style, Baskerville, Georgia, serif;
-      font-weight: 400;
-    }
-
-    .hero-lede {
-      max-width: 570px;
-      margin-bottom: 2rem;
-      color: var(--ink-soft);
-      font-size: clamp(1.05rem, 1.5vw, 1.24rem);
-      line-height: 1.65;
-    }
-
-    .hero-lede strong {
-      color: var(--ink);
+    .hero h1 {
+      margin: 1.15rem 0 0;
+      font-size: clamp(2.5rem, 6vw, 5.1rem);
       font-weight: 650;
+      line-height: 1.02;
+      letter-spacing: -.05em;
+      text-shadow: 0 14px 60px rgba(0, 0, 0, .55);
+    }
+
+    .hero h1 em {
+      display: block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      padding-bottom: .08em;
+      background: linear-gradient(100deg, #fbe6ae 0%, var(--gold-bright) 34%, var(--gold) 62%, #f6dfa4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      margin: 1.2rem 0 0;
+      max-width: 45rem;
+      color: #e2e7e8;
+      font-size: clamp(1rem, 1.3vw, 1.17rem);
+      line-height: 1.62;
+      text-shadow: 0 2px 26px rgba(0, 0, 0, .65);
+    }
+
+    .hero-sub strong {
+      color: #fff;
+      font-weight: 600;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: .75rem;
+      margin-top: 1.7rem;
     }
 
-    .hero-note {
+    .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: .8rem 1.25rem;
-      margin-top: 1.2rem;
-      color: var(--ink-muted);
-      font-size: .75rem;
-    }
-
-    .hero-note span {
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-    }
-
-    .hero-note span::before {
-      width: 5px;
-      height: 5px;
-      content: "";
-      background: var(--projector);
-      border-radius: 50%;
-      box-shadow: 0 0 12px rgba(100, 199, 201, .7);
-    }
-
-    .stage-frame {
-      position: relative;
-      padding: 1rem;
-      overflow: hidden;
-      border: 1px solid var(--projector-line);
-      border-radius: var(--radius-lg);
-      background: linear-gradient(145deg, var(--steel-glass-strong), rgba(7, 11, 16, .94));
-      box-shadow: 0 35px 90px rgba(0, 0, 0, .3), inset 0 1px rgba(255, 255, 255, .07);
-      transform: perspective(1400px) rotateY(-4deg) rotateX(2deg);
-      transition: transform .8s var(--ease);
-    }
-
-    .stage-frame:hover {
-      transform: perspective(1400px) rotateY(0deg) rotateX(0deg) translateY(-5px);
-    }
-
-    .stage-frame::before {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      content: "";
-      background: linear-gradient(115deg, transparent 10%, rgba(100, 199, 201, .08) 48%, transparent 70%);
-      transform: translateX(-100%);
-      animation: stage-sheen 8s ease-in-out infinite;
-    }
-
-    @keyframes stage-sheen {
-      0%, 60%, 100% { transform: translateX(-100%); }
-      78% { transform: translateX(100%); }
-    }
-
-    .stage-toolbar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: .15rem .25rem .9rem;
-      color: var(--ink-muted);
-      font-size: .68rem;
-    }
-
-    .window-dots {
-      display: flex;
-      gap: .35rem;
-    }
-
-    .window-dots i {
-      display: block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--ink-muted);
-      opacity: .65;
-    }
-
-    .window-dots i:first-child { background: var(--terracotta); }
-    .window-dots i:nth-child(2) { background: var(--gold); }
-
-    .stage-status {
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      color: var(--projector);
-      font-size: .65rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .stage-status::before {
-      width: 6px;
-      height: 6px;
-      content: "";
-      background: var(--projector);
-      border-radius: 50%;
-      box-shadow: 0 0 12px var(--projector);
-    }
-
-    .stage-picture {
-      position: relative;
-      display: grid;
-      place-items: center;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border: 1px solid var(--white-line);
-      border-radius: 20px;
-      background:
-        radial-gradient(ellipse at 50% 45%, rgba(100, 199, 201, .09), transparent 58%),
-        linear-gradient(160deg, rgba(17, 26, 34, .92), var(--void));
-    }
-
-    .stage-picture::before {
-      position: absolute;
-      inset: 11px;
-      content: "";
-      border: 1px dashed rgba(100, 199, 201, .26);
-      border-radius: 12px;
-    }
-
-    .stage-picture-label {
-      position: relative;
-      color: var(--ink-muted);
-      font-size: .68rem;
-      font-weight: 800;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-    }
-
-    .stage-stack {
-      display: grid;
-      gap: 1.25rem;
-      align-content: start;
-    }
-
-    .stage-footer {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 1rem;
-      align-items: end;
-      padding: .9rem .25rem .15rem;
-    }
-
-    .stage-caption {
-      color: var(--ink-muted);
-      font-size: .64rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .stage-caption strong {
-      display: block;
-      margin-top: .3rem;
+      justify-content: center;
+      gap: .5rem 1.4rem;
+      margin-top: 1.4rem;
       color: var(--ink-soft);
-      font-size: .74rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      text-transform: none;
+      font-size: .8rem;
+      letter-spacing: .02em;
     }
 
-    .stage-badge {
+    .hero-meta span {
       display: inline-flex;
       align-items: center;
       gap: .45rem;
-      padding: .45rem .6rem;
-      color: var(--projector);
-      border: 1px solid rgba(100, 199, 201, .22);
-      border-radius: 999px;
-      background: rgba(100, 199, 201, .08);
-      font-size: .65rem;
     }
 
-    .stage-badge::before {
-      width: 5px;
-      height: 5px;
+    .hero-meta span::before {
       content: "";
-      background: var(--projector);
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
+      background: var(--gold);
     }
+
+    /* ---------- Signal strip ---------- */
 
     .signal-row {
+      width: min(var(--max-width), 100% - 2.5rem);
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      margin-top: 1.4rem;
-      overflow: hidden;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: var(--line);
+      border-top: 0;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      background: rgba(20, 28, 36, .45);
+      overflow: hidden;
     }
 
     .signal {
-      min-height: 92px;
-      padding: 1.1rem 1.2rem;
-      background: var(--steel-glass);
+      padding: 1.15rem 1.4rem;
+      border-right: 1px solid var(--line);
+      display: flex;
+      align-items: baseline;
+      gap: .75rem;
+    }
+
+    .signal:last-child {
+      border-right: 0;
     }
 
     .signal-value {
-      display: block;
-      margin-bottom: .25rem;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.5rem;
       color: var(--gold-bright);
-      font-family: Iowan Old Style, Baskerville, Georgia, serif;
-      font-size: 1.65rem;
-      letter-spacing: -.04em;
+      letter-spacing: -.02em;
+      white-space: nowrap;
     }
 
     .signal-label {
       color: var(--ink-muted);
-      font-size: .68rem;
-      letter-spacing: .04em;
-      line-height: 1.3;
+      font-size: .82rem;
+      line-height: 1.35;
+    }
+
+    /* ---------- Section frame ---------- */
+
+    .section {
+      width: min(var(--max-width), 100% - 2.5rem);
+      margin: 0 auto;
+      padding: clamp(4rem, 8vw, 7.5rem) 0 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: end;
+    }
+
+    .section-kicker {
+      color: var(--gold);
+      font-size: .74rem;
+      font-weight: 650;
+      letter-spacing: .22em;
       text-transform: uppercase;
     }
 
-    .section {
-      padding: 9rem 0;
+    .section-head h2 {
+      margin: .7rem 0 0;
+      font-size: clamp(2rem, 3.8vw, 3.3rem);
+      font-weight: 650;
+      line-height: 1.06;
+      letter-spacing: -.04em;
     }
 
-    .section-heading {
-      display: grid;
-      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-      gap: 3rem;
-      align-items: end;
-      margin-bottom: 3.7rem;
-    }
-
-    .section-heading h2 {
-      max-width: 620px;
-      margin: .9rem 0 0;
-      font-size: clamp(2.5rem, 5vw, 5rem);
-      line-height: .98;
-    }
-
-    .section-heading p {
-      max-width: 530px;
-      margin: 0 0 .3rem auto;
-      color: var(--ink-soft);
-      font-size: 1.05rem;
-      line-height: 1.7;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .feature-card {
-      position: relative;
-      min-height: 320px;
-      padding: 2rem 15rem 2rem 2rem;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: linear-gradient(145deg, var(--steel-glass-strong), rgba(11, 15, 20, .9));
-      transition: border-color .3s ease, transform .3s var(--ease), background .3s ease;
-    }
-
-    .feature-card:hover {
-      border-color: var(--projector-line);
-      background: linear-gradient(145deg, rgba(38, 53, 66, .94), rgba(11, 15, 20, .92));
-      transform: translateY(-5px);
-    }
-
-    .feature-card.wide {
-      grid-column: span 2;
-      min-height: 270px;
-      padding-right: 15rem;
-    }
-
-    .feature-index {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      margin-bottom: 2.6rem;
+    .section-head h2 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 500;
       color: var(--gold-bright);
-      border: 1px solid var(--projector-line);
-      border-radius: 50%;
-      font-size: .68rem;
+      letter-spacing: -.02em;
     }
 
-    .feature-card h3 {
-      max-width: 470px;
-      margin-bottom: .75rem;
-      font-size: clamp(1.4rem, 2.5vw, 2.1rem);
-      line-height: 1.05;
-    }
-
-    .feature-card p {
-      max-width: 520px;
-      margin-bottom: 0;
-      color: var(--ink-soft);
-      line-height: 1.65;
-    }
-
-    .feature-graphic {
-      position: absolute;
-      right: 2rem;
-      bottom: 2rem;
-      width: 160px;
-      height: 100px;
-      opacity: .9;
-      pointer-events: none;
-    }
-
-    .feature-graphic.composition {
-      width: 150px;
-      height: 90px;
-      border: 1px solid var(--projector-line);
-      border-radius: 9px;
-    }
-
-    .feature-graphic.composition::before,
-    .feature-graphic.composition::after {
-      position: absolute;
-      content: "";
-      background: var(--projector-line);
-    }
-
-    .feature-graphic.composition::before { top: 18px; right: 0; left: 0; height: 1px; }
-    .feature-graphic.composition::after { top: 0; bottom: 0; left: 50%; width: 1px; }
-
-    .feature-graphic.ai-frame .image-back,
-    .feature-graphic.ai-frame .image-front {
-      position: absolute;
-      width: 84px;
-      height: 62px;
-      border: 1px solid var(--projector-line);
-      border-radius: 8px;
-      background: linear-gradient(135deg, rgba(100, 199, 201, .22), rgba(7, 11, 16, .9));
-    }
-
-    .feature-graphic.ai-frame .image-back {
-      top: 4px;
-      left: 5px;
-      opacity: .45;
-      transform: rotate(-11deg);
-    }
-
-    .feature-graphic.ai-frame .image-front {
-      top: 22px;
-      left: 43px;
-      background: linear-gradient(135deg, rgba(240, 200, 107, .34), rgba(100, 199, 201, .14) 48%, rgba(7, 11, 16, .92));
-      box-shadow: 0 8px 18px rgba(0, 0, 0, .22);
-    }
-
-    .feature-graphic.ai-frame .image-front::after {
-      position: absolute;
-      right: 8px;
-      bottom: 8px;
-      left: 8px;
-      height: 1px;
-      content: "";
-      background: var(--gold-bright);
-      box-shadow: 0 -5px 0 rgba(100, 199, 201, .6);
-    }
-
-    .feature-graphic.ai-frame .spark {
-      position: absolute;
-      top: 1px;
-      right: 2px;
-      color: var(--gold-bright);
-      font-size: 1.35rem;
-      line-height: 1;
-      text-shadow: 0 0 12px var(--gold-bright);
-    }
-
-    .feature-graphic.camera-move .camera-path {
-      position: absolute;
-      top: 63px;
-      left: 2px;
-      width: 150px;
-      height: 28px;
-      border-top: 1px solid var(--projector-line);
-      border-radius: 50%;
-      transform: rotate(-13deg);
-    }
-
-    .feature-graphic.camera-move .camera-body {
-      position: absolute;
-      top: 23px;
-      left: 53px;
-      width: 58px;
-      height: 34px;
-      border: 1px solid var(--projector);
-      border-radius: 6px;
-      background: linear-gradient(135deg, var(--surface-soft), var(--void));
-      box-shadow: 0 0 18px rgba(100, 199, 201, .18);
-      transform: rotate(-7deg);
-    }
-
-    .feature-graphic.camera-move .camera-body::before {
-      position: absolute;
-      top: -9px;
-      left: 10px;
-      width: 23px;
-      height: 12px;
-      content: "";
-      border: 1px solid var(--projector-line);
-      border-bottom: 0;
-      border-radius: 5px 5px 0 0;
-      background: var(--surface-raised);
-    }
-
-    .feature-graphic.camera-move .camera-body::after {
-      position: absolute;
-      top: 8px;
-      right: -10px;
-      width: 17px;
-      height: 17px;
-      content: "";
-      border: 1px solid var(--projector);
-      border-radius: 50%;
-      background: var(--void);
-      box-shadow: 0 0 12px rgba(100, 199, 201, .35);
-    }
-
-    .feature-graphic.camera-move .camera-node {
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      border: 1px solid var(--gold-bright);
-      border-radius: 50%;
-      background: var(--gold-bright);
-      box-shadow: 0 0 12px var(--gold-bright);
-    }
-
-    .feature-graphic.camera-move .node-start { left: 5px; bottom: 9px; }
-    .feature-graphic.camera-move .node-end { right: 2px; top: 5px; }
-
-    .feature-graphic.finishing .finish-panel {
-      position: absolute;
-      width: 116px;
-      height: 30px;
-      border: 1px solid var(--projector-line);
-      border-radius: 7px;
-      background: linear-gradient(100deg, rgba(100, 199, 201, .2), rgba(7, 11, 16, .88));
-    }
-
-    .feature-graphic.finishing .panel-one { top: 3px; left: 4px; opacity: .4; }
-    .feature-graphic.finishing .panel-two { top: 27px; left: 17px; opacity: .68; }
-    .feature-graphic.finishing .panel-three {
-      top: 51px;
-      left: 30px;
-      background: linear-gradient(100deg, rgba(240, 200, 107, .3), rgba(7, 11, 16, .92));
-      box-shadow: 0 8px 18px rgba(0, 0, 0, .25);
-    }
-
-    .feature-graphic.finishing .finish-export {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      display: grid;
-      width: 29px;
-      height: 29px;
-      place-items: center;
-      color: var(--espresso);
-      border-radius: 8px;
-      background: var(--gold-bright);
-      font-size: 1rem;
-      font-weight: 800;
-    }
-
-    .feature-graphic.connected .hub,
-    .feature-graphic.connected .node {
-      position: absolute;
-      border-radius: 50%;
-    }
-
-    .feature-graphic.connected .hub {
-      top: 35px;
-      left: 65px;
-      width: 30px;
-      height: 30px;
-      border: 1px solid var(--projector);
-      background: rgba(100, 199, 201, .16);
-      box-shadow: 0 0 24px rgba(100, 199, 201, .22);
-    }
-
-    .feature-graphic.connected .hub::after {
-      position: absolute;
-      inset: 7px;
-      content: "";
-      border-radius: 50%;
-      background: var(--gold-bright);
-      box-shadow: 0 0 12px var(--gold-bright);
-    }
-
-    .feature-graphic.connected .branch {
-      position: absolute;
-      top: 50px;
-      left: 80px;
-      width: 64px;
-      height: 1px;
-      background: var(--projector-line);
-      transform-origin: left;
-    }
-
-    .feature-graphic.connected .branch-one { transform: rotate(-28deg); }
-    .feature-graphic.connected .branch-two { transform: rotate(28deg); }
-    .feature-graphic.connected .branch-three { transform: rotate(180deg); }
-
-    .feature-graphic.connected .node {
-      width: 12px;
-      height: 12px;
-      border: 1px solid var(--projector-line);
-      background: var(--surface-raised);
-    }
-
-    .feature-graphic.connected .node-one { top: 6px; left: 16px; }
-    .feature-graphic.connected .node-two { top: 6px; right: 8px; }
-    .feature-graphic.connected .node-three { bottom: 3px; left: 74px; }
-
-    .quote-band {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-      gap: 2rem;
-      align-items: center;
-      padding: clamp(2rem, 5vw, 4.5rem);
-      border: 1px solid var(--projector-line);
-      border-radius: var(--radius-lg);
-      background: linear-gradient(120deg, rgba(228, 107, 75, .2), rgba(100, 199, 201, .12) 55%, rgba(11, 15, 20, .68));
-    }
-
-    .quote-band h2 {
-      max-width: 650px;
+    .section-lead {
       margin: 0;
-      font-size: clamp(2.4rem, 5vw, 5.1rem);
-      line-height: .95;
-    }
-
-    .quote-band h2 em {
-      color: var(--gold-bright);
-      font-family: Iowan Old Style, Baskerville, Georgia, serif;
-      font-weight: 400;
-    }
-
-    .quote-band p {
-      max-width: 370px;
-      margin: 0 0 1.5rem;
       color: var(--ink-soft);
+      font-size: 1rem;
       line-height: 1.7;
     }
 
-    .workflow {
-      display: grid;
-      grid-template-columns: minmax(180px, .38fr) minmax(0, 1fr);
-      gap: clamp(2rem, 6vw, 7rem);
-    }
-
-    .journey-rail {
-      position: sticky;
-      top: 7rem;
-      align-self: start;
-    }
-
-    .journey-rail h2 {
-      margin: .9rem 0 1rem;
-      font-size: clamp(2rem, 4vw, 3.4rem);
-      line-height: 1;
-    }
-
-    .journey-rail p {
-      max-width: 230px;
-      color: var(--ink-muted);
-      font-size: .86rem;
-      line-height: 1.65;
-    }
-
-    .journey-progress {
-      display: flex;
-      gap: 5px;
-      margin-top: 2.5rem;
-    }
-
-    .journey-progress i {
-      display: block;
-      width: 27px;
-      height: 3px;
-      background: var(--line-strong);
-      border-radius: 99px;
-      transition: background .3s ease, width .3s ease;
-    }
-
-    .journey-progress i.active {
-      width: 48px;
-      background: var(--gold-bright);
-    }
-
-    .workflow-list {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .workflow-step {
-      display: grid;
-      grid-template-columns: 72px minmax(0, 1fr) minmax(190px, 300px);
-      gap: 1.7rem;
-      align-items: center;
-      min-height: 230px;
-      padding: 1.5rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: var(--steel-glass);
-      scroll-margin-top: 6rem;
-      transition: border-color .3s ease, background .3s ease, transform .3s var(--ease);
-    }
-
-    .workflow-step.is-active {
-      border-color: var(--projector-line);
-      background: var(--steel-glass-strong);
-      transform: translateX(6px);
-    }
-
-    .step-number {
-      align-self: start;
-      color: var(--gold-bright);
-      font-family: Iowan Old Style, Baskerville, Georgia, serif;
-      font-size: 2.7rem;
-      line-height: 1;
-    }
-
-    .workflow-step h3 {
-      margin-bottom: .55rem;
-      font-size: 1.45rem;
-    }
-
-    .workflow-step p {
-      max-width: 470px;
-      margin-bottom: 0;
-      color: var(--ink-soft);
-      font-size: .92rem;
-      line-height: 1.65;
-    }
-
-    .step-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem;
-      margin-top: 1rem;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      min-height: 25px;
-      padding: .3rem .5rem;
-      color: var(--ink-soft);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: .62rem;
-      letter-spacing: .04em;
-    }
-
-    .media-slot {
-      position: relative;
-      display: grid;
-      min-height: 150px;
-      overflow: hidden;
-      place-items: center;
-      border: 1px dashed var(--projector-line);
-      border-radius: 14px;
-      background:
-        linear-gradient(135deg, rgba(100, 199, 201, .08), transparent 45%),
-        repeating-linear-gradient(135deg, rgba(242, 244, 243, .025) 0 1px, transparent 1px 9px),
-        var(--void);
-    }
-
-    .media-slot::before {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      bottom: 12px;
-      left: 12px;
-      content: "";
-      border: 1px solid var(--white-faint);
-      border-radius: 9px;
-    }
-
-    .media-slot-copy {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      gap: .25rem;
-      place-items: center;
-      color: var(--ink-muted);
-      text-align: center;
-    }
-
-    .media-slot-copy strong {
-      color: var(--ink-soft);
-      font-size: .72rem;
+    .section-lead strong {
+      color: var(--ink);
       font-weight: 600;
     }
 
-    .media-slot-copy span {
-      font-size: .61rem;
+    /* ---------- Editions ---------- */
+
+    .edition-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.6rem;
+    }
+
+    .edition-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1.5rem, 3vw, 2.4rem);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(29, 41, 51, .72), rgba(12, 18, 25, .78));
+      overflow: hidden;
+      --accent: var(--gold);
+      --accent-bright: var(--gold-bright);
+    }
+
+    .edition-card.ce {
+      --accent: var(--projector);
+      --accent-bright: #a6ecee;
+    }
+
+    .edition-card.pro {
+      --accent: var(--gold);
+      --accent-bright: var(--gold-bright);
+    }
+
+    .edition-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: .85;
+    }
+
+    .edition-card::after {
+      content: "";
+      position: absolute;
+      top: -170px;
+      right: -150px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .edition-card.ce::after {
+      background: radial-gradient(circle, rgba(100, 199, 201, .2), transparent 66%);
+    }
+
+    .edition-card.pro::after {
+      background: radial-gradient(circle, rgba(215, 169, 74, .2), transparent 66%);
+    }
+
+    .edition-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .edition-tag {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .32rem .72rem;
+      border-radius: 999px;
+      border: 1px solid;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .edition-tag::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .edition-card.ce .edition-tag {
+      color: var(--projector);
+      border-color: rgba(100, 199, 201, .36);
+      background: rgba(100, 199, 201, .08);
+    }
+
+    .edition-card.pro .edition-tag {
+      color: var(--gold-bright);
+      border-color: rgba(215, 169, 74, .38);
+      background: rgba(215, 169, 74, .08);
+    }
+
+    .edition-name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .55rem;
+      margin: 1rem 0 0;
+      font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+      font-weight: 650;
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+
+    .edition-name span {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: .95rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--ink-muted);
+    }
+
+    .edition-desc {
+      margin: .9rem 0 0;
+      color: var(--ink-soft);
+      font-size: .98rem;
+      line-height: 1.68;
+    }
+
+    .edition-list {
+      list-style: none;
+      margin: 1.25rem 0 1.7rem;
+      padding: 0;
+      display: grid;
+      gap: .62rem;
+    }
+
+    .edition-list li {
+      display: flex;
+      gap: .65rem;
+      align-items: flex-start;
+      color: var(--ink-soft);
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    .edition-list li::before {
+      content: "✓";
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      margin-top: .12em;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(242, 244, 243, .06);
+      color: var(--accent-bright);
+      font-size: .6rem;
+      font-weight: 800;
+    }
+
+    .edition-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .edition-foot {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: .55rem;
+    }
+
+    .edition-foot .btn {
+      width: 100%;
+    }
+
+    .edition-note {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: .74rem;
+      letter-spacing: .02em;
+      text-align: center;
+    }
+
+    .edition-note code {
+      font-family: var(--mono);
+      font-size: .95em;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- Comparison table ---------- */
+
+    .table-wrap {
+      margin-top: 2.4rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(20, 28, 36, .42);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .compare-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      font-size: .93rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: .9rem 1.35rem;
+      text-align: left;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .compare-table thead th {
+      padding-top: 1.1rem;
+      padding-bottom: 1.1rem;
+      background: rgba(11, 15, 20, .55);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .compare-table thead th.col-ce {
+      color: var(--projector);
+    }
+
+    .compare-table thead th.col-pro {
+      color: var(--gold-bright);
+    }
+
+    .compare-table .cell {
+      width: 148px;
+      text-align: center;
+    }
+
+    .compare-table .feature {
+      color: var(--ink-soft);
+      font-weight: 450;
+    }
+
+    .compare-table .feature strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .compare-table .group th {
+      padding-top: 1.5rem;
+      padding-bottom: .55rem;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--gold);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .yes {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid;
+      font-size: .72rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .yes.ce {
+      color: var(--projector);
+      border-color: rgba(100, 199, 201, .38);
+      background: rgba(100, 199, 201, .1);
+    }
+
+    .yes.pro {
+      color: var(--gold-bright);
+      border-color: rgba(215, 169, 74, .4);
+      background: rgba(215, 169, 74, .1);
+    }
+
+    .no {
+      color: var(--ink-muted);
+      opacity: .5;
+      font-size: 1rem;
+    }
+
+    .partial {
+      display: inline-block;
+      max-width: 124px;
+      color: var(--ink-soft);
+      font-size: .78rem;
+      line-height: 1.35;
+    }
+
+    .table-note {
+      margin: 1rem 0 0;
+      color: var(--ink-muted);
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+
+    /* ---------- Sidebar tabs ---------- */
+
+    .tabbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin-top: 2.4rem;
+    }
+
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .62rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(20, 28, 36, .5);
+      color: var(--ink-soft);
+      font-size: .88rem;
+      font-weight: 550;
+      cursor: pointer;
+      transition: color .2s, background .2s, border-color .2s, box-shadow .2s, transform .2s var(--ease);
+    }
+
+    .tab:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: rgba(29, 41, 51, .7);
+    }
+
+    .tab[aria-selected="true"] {
+      color: #15110a;
+      border-color: transparent;
+      background: linear-gradient(135deg, #f6d98f, var(--gold) 58%, #c9973a);
+      font-weight: 650;
+      box-shadow: 0 8px 24px rgba(215, 169, 74, .24);
+    }
+
+    .tab-tag {
+      padding: .12rem .4rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      font-size: .58rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      opacity: .78;
+    }
+
+    .panel {
+      margin-top: 1.15rem;
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(0, 1.35fr);
+      gap: clamp(1.5rem, 3.2vw, 2.8rem);
+      align-items: start;
+      padding: clamp(1.4rem, 3vw, 2.5rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(29, 41, 51, .62), rgba(12, 18, 25, .62));
+    }
+
+    .panel[hidden] {
+      display: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .3rem .72rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(11, 15, 20, .42);
+      color: var(--ink-soft);
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .badge::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .badge.ce {
+      color: var(--projector);
+      border-color: rgba(100, 199, 201, .36);
+      background: rgba(100, 199, 201, .08);
+    }
+
+    .badge.pro {
+      color: var(--gold-bright);
+      border-color: rgba(215, 169, 74, .38);
+      background: rgba(215, 169, 74, .08);
+    }
+
+    .badge.mixed {
+      color: var(--gold-bright);
+      border-color: rgba(215, 169, 74, .38);
+      background: linear-gradient(90deg, rgba(100, 199, 201, .12), rgba(215, 169, 74, .12));
+    }
+
+    .panel-copy h3 {
+      margin: .85rem 0 0;
+      font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+      font-weight: 650;
+      line-height: 1.1;
+      letter-spacing: -.035em;
+    }
+
+    .panel-copy > p {
+      margin: .8rem 0 0;
+      color: var(--ink-soft);
+      font-size: .97rem;
+      line-height: 1.68;
+    }
+
+    .panel-points {
+      list-style: none;
+      margin: 1.2rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: .55rem;
+    }
+
+    .panel-points li {
+      position: relative;
+      padding-left: 1.1rem;
+      color: var(--ink-soft);
+      font-size: .88rem;
+      line-height: 1.5;
+    }
+
+    .panel-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .52em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .panel-points strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .panel-points code {
+      font-family: var(--mono);
+      font-size: .9em;
+      color: var(--ink);
+    }
+
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .85rem;
+    }
+
+    .shot {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .shot-frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--line-strong);
+      background: #0b1219;
+      overflow: hidden;
+    }
+
+    .shot-frame img {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shot.is-missing img {
+      display: none;
+    }
+
+    .shot-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: .8rem;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(215, 169, 74, .14), transparent 52%),
+        radial-gradient(circle at 12% 88%, rgba(100, 199, 201, .12), transparent 52%),
+        linear-gradient(160deg, #101a23, #0a1017);
+      text-align: left;
+    }
+
+    .shot-placeholder .num {
+      font-family: var(--mono);
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: var(--gold-bright);
+    }
+
+    .shot-placeholder .ph-title {
+      display: block;
+      color: var(--ink);
+      font-size: .78rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: .3rem;
+    }
+
+    .shot-placeholder code {
+      display: block;
+      font-family: var(--mono);
+      font-size: .62rem;
+      line-height: 1.4;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+
+    .shot figcaption {
+      margin-top: .55rem;
+      color: var(--ink-muted);
+      font-size: .78rem;
+      line-height: 1.45;
+    }
+
+    /* ---------- Raster to AI gallery ---------- */
+
+    .gallery-shell {
+      max-width: 1040px;
+      margin: 2.6rem auto 0;
+    }
+
+    .compare-stage {
+      --pos: 50%;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line-strong);
+      background: #0a1017;
+      overflow: hidden;
+      cursor: ew-resize;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: 0 34px 90px rgba(0, 0, 0, .5);
+    }
+
+    .compare-stage:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(240, 200, 107, .65), 0 34px 90px rgba(0, 0, 0, .5);
+    }
+
+    .compare-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .compare-raster {
+      z-index: 1;
+    }
+
+    .compare-ai {
+      z-index: 2;
+      clip-path: inset(0 0 0 var(--pos));
+    }
+
+    .compare-layer img {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .compare-layer.is-missing img {
+      display: none;
+    }
+
+    .compare-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .compare-raster .compare-placeholder {
+      padding-right: 50%;
+      background:
+        radial-gradient(circle at 26% 30%, rgba(100, 199, 201, .18), transparent 55%),
+        linear-gradient(160deg, #101a23, #0a1017);
+    }
+
+    .compare-ai .compare-placeholder {
+      padding-left: 50%;
+      background:
+        radial-gradient(circle at 72% 34%, rgba(215, 169, 74, .24), transparent 55%),
+        radial-gradient(circle at 24% 78%, rgba(228, 107, 75, .16), transparent 50%),
+        linear-gradient(160deg, #1c1710, #120f0b);
+    }
+
+    .compare-placeholder strong {
+      color: var(--ink);
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .compare-placeholder code {
+      font-family: var(--mono);
+      font-size: .68rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+
+    .compare-tag {
+      position: absolute;
+      top: 1rem;
+      z-index: 4;
+      padding: .4rem .78rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(7, 11, 16, .62);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .compare-tag.raster {
+      left: 1rem;
+      color: var(--projector);
+    }
+
+    .compare-tag.ai {
+      right: 1rem;
+      color: var(--gold-bright);
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos);
+      z-index: 5;
+      width: 2px;
+      margin-left: -1px;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .92) 12%, rgba(255, 255, 255, .92) 88%, transparent);
+      pointer-events: none;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .55);
+      background: rgba(11, 15, 20, .78);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .55);
+    }
+
+    .compare-takes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .5rem;
+      margin-top: 1.15rem;
+    }
+
+    .take-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .48rem .95rem .48rem .5rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(20, 28, 36, .5);
+      color: var(--ink-soft);
+      font-size: .84rem;
+      font-weight: 550;
+      cursor: pointer;
+      transition: color .2s, background .2s, border-color .2s;
+    }
+
+    .take-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .take-btn .take-num {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(242, 244, 243, .08);
+      font-size: .68rem;
+      font-weight: 700;
       letter-spacing: .04em;
     }
 
-    .media-slot .slot-icon {
-      display: grid;
-      width: 29px;
-      height: 29px;
-      margin-bottom: .2rem;
-      place-items: center;
-      color: var(--projector);
-      border: 1px solid var(--projector-line);
-      border-radius: 8px;
-      font-size: .8rem;
+    .take-btn[aria-pressed="true"] {
+      color: var(--ink);
+      border-color: rgba(240, 200, 107, .6);
+      background: rgba(215, 169, 74, .12);
     }
 
-    .media-slot.tall {
-      min-height: 190px;
+    .take-btn[aria-pressed="true"] .take-num {
+      background: var(--gold);
+      color: #15110a;
     }
 
-    .media-slot.wide-slot {
-      min-height: 100%;
+    .compare-caption {
+      margin: 1.1rem auto 0;
+      max-width: 40rem;
+      color: var(--ink-muted);
+      font-size: .84rem;
+      line-height: 1.6;
+      text-align: center;
     }
 
-    .media-slot.duotone {
-      background:
-        linear-gradient(120deg, rgba(228, 107, 75, .24), rgba(240, 200, 107, .14) 52%, rgba(7, 11, 16, .8)),
-        var(--void);
-    }
+    /* ---------- Artists note & CTA ---------- */
 
-    .media-slot.duotone::after {
-      position: absolute;
-      right: 12%;
-      bottom: -25%;
-      width: 56%;
-      height: 85%;
-      content: "";
-      border: 1px solid var(--projector-line);
-      border-radius: 50% 50% 0 0;
-      transform: rotate(9deg);
-    }
-
-    .provider-wall {
-      display: grid;
-      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .provider-wall h2 {
-      max-width: 510px;
-      margin: .9rem 0 1.2rem;
-      font-size: clamp(2.4rem, 5vw, 4.8rem);
-      line-height: .98;
-    }
-
-    .provider-wall p {
-      max-width: 500px;
-      color: var(--ink-soft);
-      font-size: 1.02rem;
-      line-height: 1.7;
-    }
-
-    .provider-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: .65rem;
-    }
-
-    .provider-chip {
+    .artists-note {
+      margin-top: clamp(4rem, 8vw, 7rem);
       display: flex;
       align-items: center;
-      min-height: 70px;
-      padding: .8rem .9rem;
-      color: var(--ink-soft);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: var(--steel-glass);
-      font-size: .78rem;
-      transition: border-color .25s ease, background .25s ease, transform .25s var(--ease);
-    }
-
-    .provider-chip:hover {
-      border-color: var(--projector-line);
-      background: var(--steel-glass-strong);
-      transform: translateY(-3px);
-    }
-
-    .provider-chip::before {
-      width: 7px;
-      height: 7px;
-      margin-right: .55rem;
-      content: "";
-      background: var(--gold);
-      border-radius: 2px;
-      transform: rotate(45deg);
-    }
-
-    .provider-note {
-      grid-column: 1 / -1;
-      margin-top: .8rem;
-      color: var(--ink-muted);
-      font-size: .72rem;
-    }
-
-    .use-cases {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .use-case {
-      position: relative;
-      min-height: 220px;
-      padding: 1.5rem;
-      overflow: hidden;
+      gap: 1.1rem;
+      padding: 1.25rem 1.5rem;
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      background: var(--steel-glass);
+      background: rgba(20, 28, 36, .42);
     }
 
-    .use-case::after {
-      position: absolute;
-      right: -30px;
-      bottom: -50px;
-      width: 160px;
-      height: 160px;
-      content: "";
-      border: 1px solid rgba(100, 199, 201, .25);
+    .artists-note-mark {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      box-shadow: 0 0 0 22px rgba(100, 199, 201, .04), 0 0 0 45px rgba(100, 199, 201, .025);
-    }
-
-    .use-case-number {
+      border: 1px solid rgba(215, 169, 74, .4);
+      background: rgba(215, 169, 74, .1);
       color: var(--gold-bright);
-      font-family: Iowan Old Style, Baskerville, Georgia, serif;
-      font-size: 1.4rem;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.15rem;
     }
 
-    .use-case h3 {
-      max-width: 220px;
-      margin: 2.5rem 0 .55rem;
-      font-size: 1.3rem;
-      line-height: 1.05;
-    }
-
-    .use-case p {
-      max-width: 260px;
+    .artists-note p {
       margin: 0;
-      color: var(--ink-muted);
-      font-size: .8rem;
-      line-height: 1.55;
+      color: var(--ink-soft);
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+
+    .artists-note strong {
+      color: var(--ink);
+      font-weight: 600;
     }
 
     .cta-panel {
       position: relative;
+      margin-top: 2rem;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 2rem;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
       align-items: center;
-      min-height: 340px;
-      padding: clamp(2rem, 6vw, 5rem);
-      overflow: hidden;
-      border: 1px solid var(--projector-line);
+      padding: clamp(2rem, 5vw, 4rem);
+      border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       background:
-        radial-gradient(circle at 80% 40%, rgba(100, 199, 201, .2), transparent 30%),
-        linear-gradient(120deg, var(--surface), var(--void));
-    }
-
-    .cta-panel::before {
-      position: absolute;
-      top: -50%;
-      right: 8%;
-      width: 380px;
-      height: 380px;
-      content: "";
-      border: 1px solid rgba(100, 199, 201, .22);
-      border-radius: 50%;
-      box-shadow: 0 0 0 35px rgba(100, 199, 201, .035), 0 0 0 75px rgba(100, 199, 201, .025);
+        radial-gradient(circle at 88% 10%, rgba(215, 169, 74, .16), transparent 46%),
+        radial-gradient(circle at 4% 96%, rgba(100, 199, 201, .12), transparent 44%),
+        linear-gradient(180deg, rgba(29, 41, 51, .72), rgba(11, 15, 20, .8));
+      overflow: hidden;
     }
 
     .cta-panel h2 {
-      position: relative;
-      max-width: 670px;
-      margin: 0 0 1.2rem;
-      font-size: clamp(2.6rem, 6vw, 5.8rem);
-      line-height: .92;
+      margin: .7rem 0 0;
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 650;
+      line-height: 1.06;
+      letter-spacing: -.04em;
     }
 
     .cta-panel h2 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 500;
       color: var(--gold-bright);
-      font-family: Iowan Old Style, Baskerville, Georgia, serif;
-      font-weight: 400;
+      letter-spacing: -.02em;
     }
 
     .cta-panel p {
-      position: relative;
-      max-width: 520px;
-      margin: 0;
+      margin: 1rem 0 0;
       color: var(--ink-soft);
-      font-size: 1rem;
-      line-height: 1.7;
+      font-size: .98rem;
+      line-height: 1.68;
     }
 
     .cta-actions {
-      position: relative;
-      display: grid;
-      gap: .7rem;
-      min-width: 190px;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+      align-items: stretch;
     }
 
-    .footer {
+    .cta-actions .btn {
+      width: 100%;
+    }
+
+    .cta-links {
       display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: .35rem;
+      font-size: .84rem;
+    }
+
+    .cta-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .cta-links a:hover {
+      color: var(--ink);
+    }
+
+    /* ---------- Footer ---------- */
+
+    .footer {
+      width: min(var(--max-width), 100% - 2.5rem);
+      margin: clamp(3rem, 6vw, 5rem) auto 0;
+      padding: 1.6rem 0 2.2rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
-      min-height: 110px;
-      margin-top: 4rem;
-      border-top: 1px solid var(--line);
+      gap: 1rem;
       color: var(--ink-muted);
-      font-size: .72rem;
+      font-size: .84rem;
     }
 
     .footer p {
       margin: 0;
+    }
+
+    .footer-identity p + p {
+      margin-top: .25rem;
+    }
+
+    .footer-address {
+      font-size: .76rem;
+      opacity: .8;
+    }
+
+    .footer-address a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-address a:hover {
+      color: var(--gold-bright);
     }
 
     .footer-links {
@@ -1325,18 +1550,23 @@
       gap: 1.2rem;
     }
 
-    .footer-link {
-      transition: color .2s ease;
+    .footer-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color .2s;
     }
 
-    .footer-link:hover {
+    .footer-links a:hover {
       color: var(--ink);
     }
+
+    /* ---------- Reveal ---------- */
 
     .js .reveal {
       opacity: 0;
       transform: translateY(18px);
-      transition: opacity .7s var(--ease), transform .7s var(--ease);
+      transition: opacity .8s var(--ease), transform .8s var(--ease);
+      transition-delay: var(--delay, 0s);
     }
 
     .js .reveal.is-visible {
@@ -1344,212 +1574,147 @@
       transform: none;
     }
 
-    :focus-visible {
-      outline: 2px solid var(--gold-bright);
-      outline-offset: 4px;
-    }
+    /* ---------- Responsive ---------- */
 
-    @media (max-width: 980px) {
-      .nav {
-        gap: 1rem;
-      }
-
-      .top-actions .button-quiet {
-        display: none;
-      }
-
-      .hero {
+    @media (max-width: 1020px) {
+      .section-head {
         grid-template-columns: 1fr;
-        gap: 4rem;
-        min-height: 0;
-        padding-top: 5.5rem;
+        gap: 1.2rem;
+        align-items: start;
       }
 
-      .hero-copy {
-        max-width: 750px;
-      }
-
-      .stage-stack {
-        width: min(100%, 760px);
-        margin: 0 auto;
-      }
-
-      .stage-frame {
-        transform: none;
-      }
-
-      .stage-frame:hover {
-        transform: translateY(-5px);
-      }
-
-      .section-heading,
-      .provider-wall {
+      .panel {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-
-      .section-heading p {
-        margin-left: 0;
-      }
-
-      .workflow {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      .journey-rail {
-        position: static;
-      }
-
-      .journey-rail p {
-        max-width: 500px;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .page-wrap {
-        width: min(calc(100% - 2rem), var(--max-width));
-      }
-
-      .topbar {
-        min-height: 72px;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav {
-        position: absolute;
-        top: calc(100% + 1px);
-        right: 0;
-        left: 0;
-        display: grid;
-        gap: 0;
-        padding: .5rem;
-        border: 1px solid var(--line);
-        border-top: 0;
-        border-radius: 0 0 16px 16px;
-        background: rgba(7, 11, 16, .97);
-        box-shadow: 0 20px 35px rgba(0, 0, 0, .24);
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(-8px);
-        transition: opacity .2s ease, transform .2s ease;
-      }
-
-      .nav.is-open {
-        opacity: 1;
-        pointer-events: auto;
-        transform: none;
-      }
-
-      .nav a {
-        padding: .8rem;
-        border-radius: 9px;
-      }
-
-      .nav a:hover {
-        background: var(--projector-soft);
-      }
-
-      .nav a::after {
-        display: none;
-      }
-
-      .top-actions {
-        margin-left: auto;
-        margin-right: .5rem;
-      }
-
-      .top-actions .button-primary {
-        display: none;
-      }
-
-      .hero {
-        padding: 4.5rem 0 5.5rem;
-      }
-
-      h1 {
-        font-size: clamp(3.25rem, 16vw, 5.7rem);
-      }
-
-      .stage-frame {
-        padding: .65rem;
-        border-radius: 20px;
       }
 
       .signal-row {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .signal {
-        min-height: 84px;
-        padding: .9rem;
+      .signal:nth-child(2) {
+        border-right: 0;
       }
 
-      .section {
-        padding: 6rem 0;
-      }
-
-      .section-heading {
-        margin-bottom: 2.3rem;
-      }
-
-      .feature-grid,
-      .use-cases,
-      .provider-list {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-card,
-      .feature-card.wide {
-        grid-column: auto;
-        min-height: 360px;
-        padding: 1.4rem 1.4rem 10rem;
-      }
-
-      .feature-graphic {
-        right: 1.1rem;
-        bottom: 1.2rem;
-        transform: scale(.82);
-        transform-origin: right bottom;
-      }
-
-      .quote-band {
-        grid-template-columns: 1fr;
-        padding: 1.6rem;
-      }
-
-      .workflow-step {
-        grid-template-columns: 45px minmax(0, 1fr);
-        gap: 1rem;
-        padding: 1rem;
-      }
-
-      .workflow-step .media-slot {
-        grid-column: 1 / -1;
-      }
-
-      .step-number {
-        font-size: 2rem;
+      .signal:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
       }
 
       .cta-panel {
         grid-template-columns: 1fr;
-        min-height: 0;
-        padding: 2rem 1.4rem;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: inline-flex;
       }
 
-      .cta-actions {
-        min-width: 0;
-      }
-
-      .footer {
-        align-items: flex-start;
+      .nav {
+        position: fixed;
+        top: 76px;
+        left: 1rem;
+        right: 1rem;
+        z-index: 95;
+        display: none;
         flex-direction: column;
-        justify-content: center;
-        padding: 1.6rem 0;
+        align-items: stretch;
+        gap: .2rem;
+        padding: .6rem;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(13, 19, 26, .97);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+      }
+
+      .nav.is-open {
+        display: flex;
+      }
+
+      .nav a {
+        padding: .8rem 1rem;
+        font-size: .95rem;
+      }
+
+      .header-actions .btn-ghost {
+        display: none;
+      }
+
+      .edition-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        aspect-ratio: auto;
+        min-height: 88svh;
+        max-height: none;
+      }
+
+      .hero-inner {
+        padding: 6.5rem 0 2.6rem;
+      }
+
+      .hero-fallback-tag {
+        display: none;
+      }
+
+      .shots {
+        grid-template-columns: 1fr;
+      }
+
+      .shot-frame {
+        aspect-ratio: 16 / 9;
+      }
+
+      .compare-stage {
+        aspect-ratio: 4 / 3;
+        border-radius: var(--radius-md);
+      }
+
+      .compare-tag {
+        top: .7rem;
+        font-size: .6rem;
+        padding: .32rem .6rem;
+      }
+
+      .compare-tag.raster {
+        left: .7rem;
+      }
+
+      .compare-tag.ai {
+        right: .7rem;
+      }
+
+      .artists-note {
+        align-items: flex-start;
+      }
+
+      .signal-row {
+        grid-template-columns: 1fr;
+      }
+
+      .signal {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .signal:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .header-actions .btn-primary {
+        display: none;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .compare-placeholder code {
+        font-size: .6rem;
       }
     }
 
@@ -1575,305 +1740,904 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="page-wrap">
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="Ania3D home">
-        <span class="brand-mark"><img src="AppIcon.iconset/icon_256x256.png" alt=""></span>
-        <span class="brand-name">Ania<span>3D</span></span>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Ania home">
+        <img src="AppIcon.iconset/icon_256x256.png" alt="">
+        <span>Ania</span>
+        <span class="brand-dot" aria-hidden="true"></span>
       </a>
       <nav class="nav" id="site-nav" aria-label="Main navigation">
-        <a href="#why">Why Ania3D</a>
-        <a href="#workflow">The workflow</a>
-        <a href="#use-cases">For filmmakers</a>
-        <a href="https://github.com/Infinitai-cn/Ania/blob/main/Aniahelp.md" target="_blank" rel="noreferrer">Help</a>
+        <a href="#editions">Editions</a>
+        <a href="#sidebar">Inside the sidebar</a>
+        <a href="#gallery">Raster to AI</a>
+        <a href="https://infinitai-cn.github.io/Ania/" target="_blank" rel="noreferrer">Help</a>
       </nav>
-      <div class="top-actions">
-        <a class="button button-quiet" href="https://github.com/Infinitai-cn/Ania" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <a class="button button-primary" href="https://github.com/Infinitai-cn/Ania/releases/latest" target="_blank" rel="noreferrer">Download <span aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="https://github.com/Infinitai-cn/Ania" target="_blank" rel="noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary" href="https://github.com/Infinitai-cn/Ania/releases/latest" target="_blank" rel="noreferrer">Download AniaCE</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
       </div>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
-    </header>
+    </div>
+  </header>
 
-    <main id="main-content">
-      <section class="hero" id="top">
-        <div class="hero-copy reveal">
-          <div class="eyebrow">The digital 3D filming stage</div>
-          <h1>Direct the shot.<br><em>Generate the film.</em></h1>
-          <p class="hero-lede"><strong>Ania3D is a controllable 3D stage for AI filmmakers.</strong> Block a frame in a real scene, light it like a set, animate the camera, use path tracing, and keep going until the shot is ready to ship.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/Infinitai-cn/Ania/releases/latest" target="_blank" rel="noreferrer">Download Ania3D <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="#workflow">See the workflow <span aria-hidden="true">↓</span></a>
-          </div>
-          <div class="hero-note" aria-label="Product highlights">
-            <span>Native macOS stage</span>
-            <span>Bring your own AI providers</span>
-            <span>PNG + MP4 export</span>
-          </div>
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="hero-media">
+        <div class="hero-fallback" aria-hidden="true"></div>
+        <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-21x9-poster.jpg" aria-label="Ania showreel">
+          <source src="assets/video/hero-21x9.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <span class="hero-fallback-tag" id="hero-placeholder-tag"><i aria-hidden="true"></i>21:9 hero video placeholder · assets/video/hero-21x9.mp4</span>
+      <div class="hero-inner">
+        <p class="eyebrow">The digital 3D filming stage</p>
+        <h1>Direct the shot.<em>Generate the film.</em></h1>
+        <p class="hero-sub"><strong>Ania is a controllable 3D stage for AI filmmakers.</strong> Block the frame in a real scene, light it like a set, move the camera, path-trace it — then generate the image or the video from the frame you actually designed.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#editions">Explore the editions <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn-glass" href="#sidebar">Inside the sidebar</a>
         </div>
-
-        <div class="stage-stack reveal" style="--delay: .12s">
-          <div class="stage-frame" aria-label="Picture placeholder" role="region">
-            <div class="stage-toolbar">
-              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-              <span>ANIA / STILL 014</span>
-              <span class="stage-status">Placeholder</span>
-            </div>
-            <div class="stage-picture" role="img" aria-label="16:9 picture placeholder">
-              <span class="stage-picture-label" aria-hidden="true">16:9</span>
-            </div>
-            <div class="stage-footer">
-              <div class="stage-caption">Picture placeholder<strong>16:9 · awaiting a still</strong></div>
-              <div class="stage-badge">16:9</div>
-            </div>
-          </div>
-
-          <div class="stage-frame" aria-label="Picture placeholder" role="region">
-            <div class="stage-toolbar">
-              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-              <span>ANIA / STILL 015</span>
-              <span class="stage-status">Placeholder</span>
-            </div>
-            <div class="stage-picture" role="img" aria-label="16:9 picture placeholder">
-              <span class="stage-picture-label" aria-hidden="true">16:9</span>
-            </div>
-            <div class="stage-footer">
-              <div class="stage-caption">Picture placeholder<strong>16:9 · awaiting a still</strong></div>
-              <div class="stage-badge">16:9</div>
-            </div>
-          </div>
+        <div class="hero-meta" aria-label="Product highlights">
+          <span>Apple Silicon Mac</span>
+          <span>PNG stills + MP4 sequences</span>
+          <span>Path tracing on WebGPU</span>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <div class="signal-row reveal" aria-label="Ania3D capabilities">
-        <div class="signal"><span class="signal-value">3D</span><span class="signal-label">Composition you can direct</span></div>
-        <div class="signal"><span class="signal-value">AI</span><span class="signal-label">Images and video in the shot</span></div>
-        <div class="signal"><span class="signal-value">2×</span><span class="signal-label">Raster + path-traced finish</span></div>
-        <div class="signal"><span class="signal-value">MP4</span><span class="signal-label">Sequence-ready delivery</span></div>
+    <div class="signal-row reveal" aria-label="Ania at a glance">
+      <div class="signal"><span class="signal-value">3D</span><span class="signal-label">Composition you can direct</span></div>
+      <div class="signal"><span class="signal-value">AI</span><span class="signal-label">Images and video in AniaCE</span></div>
+      <div class="signal"><span class="signal-value">PT</span><span class="signal-label">Path-traced finish on WebGPU</span></div>
+      <div class="signal"><span class="signal-value">MP4</span><span class="signal-label">Frame-exact sequences</span></div>
+    </div>
+
+    <section class="section" id="editions">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Two editions, one stage</div>
+          <h2>Choose the stage that fits <em>your workflow.</em></h2>
+        </div>
+        <p class="section-lead">Both editions share the same viewport, renderer, scene format, camera, path tracer and exports. <strong>AniaCE</strong> is free and open source and carries the AI layer. <strong>AniaPRO</strong> is the paid Mac App Store edition with the complete effects stage and no AI integration inside the app.</p>
       </div>
 
-      <section class="section" id="why">
-        <div class="section-heading reveal">
-          <div>
-            <div class="section-kicker">Not a black box</div>
-            <h2>Give the model a stage to work with.</h2>
+      <div class="edition-grid">
+        <article class="edition-card ce reveal">
+          <span class="edition-tag">Free · open source</span>
+          <h3 class="edition-name">AniaCE <span>Community Edition</span></h3>
+          <p class="edition-desc">The whole stage plus the AI layer, free and open source. Generate images and video inside Ania with your own provider keys, and keep the Lens control and Color filters finishing tools.</p>
+          <ul class="edition-list">
+            <li><span><strong>Generate</strong> — AI images and video inside the app</span></li>
+            <li><span><strong>LLM Providers, Media Providers, Models Downloads</strong></span></li>
+            <li><span><strong>Lens control and Color filters</strong> from the Fx panel</span></li>
+            <li><span><strong>Path tracing, Characters, Motion, Objects, Saved</strong></span></li>
+            <li><span><strong>Source code on GitHub</strong> — free to download and build</span></li>
+          </ul>
+          <div class="edition-foot">
+            <a class="btn btn-teal" href="https://github.com/Infinitai-cn/Ania/releases/latest" target="_blank" rel="noreferrer">Download AniaCE <span class="arrow" aria-hidden="true">↗</span></a>
+            <p class="edition-note">Free · GitHub releases · Apple Silicon Mac</p>
           </div>
-          <p>AI tools are extraordinary at inventing an image. Filmmakers need more than a lucky frame: they need a place to decide where the subject is, where the light falls, how the camera moves, and what survives into the next shot.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card reveal">
-            <span class="feature-index">01</span>
-            <h3>Block the shot before you spend a generation.</h3>
-            <p>Import a model, frame the composition, explore HDRI lighting, and make the camera repeatable. Treat every image or video prompt as a take inside a controlled scene—not a slot machine.</p>
-            <div class="feature-graphic composition" aria-hidden="true"></div>
-          </article>
-          <article class="feature-card reveal">
-            <span class="feature-index">02</span>
-            <h3>Let AI enter the scene without taking the wheel.</h3>
-            <p>Use first frames, last frames, and reference images with the providers you already use. Ania3D keeps the supplied image as the source of truth while you explore look, motion, and scene changes.</p>
-            <div class="feature-graphic ai-frame" aria-hidden="true"><span class="image-back"></span><span class="image-front"></span><span class="spark">✦</span></div>
-          </article>
-          <article class="feature-card reveal">
-            <span class="feature-index">03</span>
-            <h3>Direct the camera like a filmmaker.</h3>
-            <p>Save eight views, choose from 23 movement presets, set speed and duration, link the sequence, and preview the move before it becomes an export. Walk mode puts you inside the frame when the shot needs a human point of view.</p>
-            <div class="feature-graphic camera-move" aria-hidden="true"><span class="camera-path"></span><span class="camera-node node-start"></span><span class="camera-node node-end"></span><span class="camera-body"></span></div>
-          </article>
-          <article class="feature-card reveal">
-            <span class="feature-index">04</span>
-            <h3>Finish the frame, not just the prompt.</h3>
-            <p>Shape the look with PBR materials, shadows, tone mapping, color filters, and physically based path tracing on WebGPU or WebGL2. Export a PNG for a still or an MP4 for the sequence.</p>
-            <div class="feature-graphic finishing" aria-hidden="true"><span class="finish-panel panel-one"></span><span class="finish-panel panel-two"></span><span class="finish-panel panel-three"></span><span class="finish-export">↗</span></div>
-          </article>
-          <article class="feature-card wide reveal">
-            <span class="feature-index">05</span>
-            <h3>One stage. Your models. Your process.</h3>
-            <p>Connect the LLM and media providers that fit your production. Keep your API credentials in the app, work with your own assets, and use a public repository and local-first desktop workflow instead of handing the whole shot to a single web interface.</p>
-            <div class="feature-graphic connected" aria-hidden="true"><span class="branch branch-one"></span><span class="branch branch-two"></span><span class="branch branch-three"></span><span class="node node-one"></span><span class="node node-two"></span><span class="node node-three"></span><span class="hub"></span></div>
-          </article>
-        </div>
-      </section>
+        </article>
 
-      <section class="section" id="positioning">
-        <div class="quote-band reveal">
-          <h2>Most tools start with a prompt. <em>Ania3D starts with a shot.</em></h2>
-          <div>
-            <p>Build the world around the idea, bring AI into the moment that needs it, and keep the decisions in your hands from first frame to final delivery.</p>
-            <a class="button button-secondary" href="#workflow">Follow a shot through the stage <span aria-hidden="true">↓</span></a>
+        <article class="edition-card pro reveal" style="--delay: .08s">
+          <span class="edition-tag">Paid · Mac App Store</span>
+          <h3 class="edition-name">AniaPRO <span>The full effects stage</span></h3>
+          <p class="edition-desc">The complete stage with the full Fx panel, sold on the Mac App Store. Every atmosphere, terrain, vegetation and finishing effect — and no AI provider integration, so your prompts, frames and scenes never leave the Mac.</p>
+          <ul class="edition-list">
+            <li><span><strong>Complete Fx panel</strong> — water, fog, weather, grass, trees, terrain, clouds, god rays, lens and colour</span></li>
+            <li><span><strong>Path tracing, Characters, Motion, Objects, Saved</strong></span></li>
+            <li><span><strong>No AI providers, no API keys, no generation requests</strong></span></li>
+            <li><span><strong>Paid app</strong> on the Mac App Store</span></li>
+          </ul>
+          <div class="edition-foot">
+            <a class="btn btn-primary" href="#" data-placeholder="Mac App Store URL">Get AniaPRO on the Mac App Store <span class="arrow" aria-hidden="true">↗</span></a>
+            <p class="edition-note">Mac App Store link placeholder — replace the <code>href</code> before launch</p>
           </div>
-        </div>
-      </section>
-
-      <section class="section" id="workflow">
-        <div class="workflow">
-          <aside class="journey-rail reveal">
-            <div class="section-kicker">The Ania3D loop</div>
-            <h2>From idea to image to motion.</h2>
-            <p>A flexible workflow for concepting, previz, and polished AI-assisted moving image.</p>
-            <div class="journey-progress" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i></div>
-          </aside>
-          <div class="workflow-list">
-            <article class="workflow-step reveal" data-step="1">
-              <div class="step-number">01</div>
-              <div>
-                <h3>Stage the intention.</h3>
-                <p>Bring in a model, image, or geometry. Set the camera, choose a procedural or HDRI environment, and make the first frame legible before you generate anything.</p>
-                <div class="step-tags"><span class="tag">Import</span><span class="tag">Lights</span><span class="tag">Camera views</span></div>
-              </div>
-              <div class="media-slot" data-media-slot="workflow-stage" role="img" aria-label="Placeholder for a stage or scene screenshot"><div class="media-slot-copy"><span class="slot-icon">◇</span><strong>Scene frame</strong><span>Replace with a stage capture</span></div></div>
-            </article>
-            <article class="workflow-step reveal" data-step="2">
-              <div class="step-number">02</div>
-              <div>
-                <h3>Generate with intention.</h3>
-                <p>Choose a provider and mode, use a first frame or reference when the story needs continuity, and shape the prompt with controls that understand image-conditioned generation.</p>
-                <div class="step-tags"><span class="tag">Generate AI media</span><span class="tag">First Frame</span><span class="tag">Reference</span></div>
-              </div>
-              <div class="media-slot duotone tall" data-media-slot="workflow-generate" role="img" aria-label="Placeholder for an AI image or video generation capture"><div class="media-slot-copy"><span class="slot-icon">✦</span><strong>AI take</strong><span>Replace with a generated frame</span></div></div>
-            </article>
-            <article class="workflow-step reveal" data-step="3">
-              <div class="step-number">03</div>
-              <div>
-                <h3>Make it move.</h3>
-                <p>Turn a still into a shot, add camera movement, link views, use walk mode, and keep the scene timeline and playback range under your control.</p>
-                <div class="step-tags"><span class="tag">Text→Video</span><span class="tag">Image→Video</span><span class="tag">Play</span></div>
-              </div>
-              <div class="media-slot" data-media-slot="workflow-motion" role="img" aria-label="Placeholder for a video or motion preview"><div class="media-slot-copy"><span class="slot-icon">▶</span><strong>Motion preview</strong><span>Replace with a film loop</span></div></div>
-            </article>
-            <article class="workflow-step reveal" data-step="4">
-              <div class="step-number">04</div>
-              <div>
-                <h3>Finish and deliver.</h3>
-                <p>Refine materials and lighting, converge a path-traced frame, add the finishing pass, and export a still or a sequence ready for your edit.</p>
-                <div class="step-tags"><span class="tag">Path tracing</span><span class="tag">Color filters</span><span class="tag">PNG / MP4</span></div>
-              </div>
-              <div class="media-slot" data-media-slot="workflow-finish" role="img" aria-label="Placeholder for a finished cinematic frame"><div class="media-slot-copy"><span class="slot-icon">✧</span><strong>Final frame</strong><span>Replace with an export still</span></div></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="providers">
-        <div class="provider-wall">
-          <div class="reveal">
-            <div class="section-kicker">Your creative stack</div>
-            <h2>Bring the model that fits the take.</h2>
-            <p>Ania3D keeps the stage independent from the model. Configure image and video providers, use your own API keys, and move between text-to-image, image-to-image, reference-to-image, text-to-video, and image-to-video workflows.</p>
-          </div>
-          <div class="reveal">
-            <div class="provider-list" aria-label="Supported provider examples">
-              <div class="provider-chip">Kling</div>
-              <div class="provider-chip">Minimax</div>
-              <div class="provider-chip">ComfyUI</div>
-              <div class="provider-chip">Seedance</div>
-              <div class="provider-chip">BFL</div>
-              <div class="provider-chip">Wan</div>
-              <div class="provider-chip">LTX</div>
-              <div class="provider-chip">Google</div>
-              <div class="provider-chip">Runway</div>
-              <div class="provider-chip">Luma</div>
-              <div class="provider-chip">Hunyuan</div>
-              <div class="provider-chip">Zhipu</div>
-              <p class="provider-note">Provider capabilities vary. The current model, mode, and available controls are always read from the selected provider.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="use-cases">
-        <div class="section-heading reveal">
-          <div>
-            <div class="section-kicker">Made for the moving image</div>
-            <h2>What will you put on the stage?</h2>
-          </div>
-          <p>Use Ania3D when the shot needs more than a single generated image: continuity, camera language, a designed environment, and a path to a moving-image deliverable.</p>
-        </div>
-        <div class="use-cases">
-          <article class="use-case reveal"><span class="use-case-number">01</span><h3>Previs that behaves like a shot.</h3><p>Explore camera, timing, lighting, and rough action before the expensive part of production begins.</p></article>
-          <article class="use-case reveal"><span class="use-case-number">02</span><h3>Campaign films with a visual world.</h3><p>Build a repeatable 3D stage for a product, launch, or visual identity, then generate variations without losing the frame.</p></article>
-          <article class="use-case reveal"><span class="use-case-number">03</span><h3>Music, titles, and atmosphere.</h3><p>Use HDRI worlds, weather, fog, clouds, and camera movement to develop a mood before the final edit.</p></article>
-          <article class="use-case reveal"><span class="use-case-number">04</span><h3>Short-form with a point of view.</h3><p>Turn one strong visual idea into a sequence with a first frame, a controlled camera move, and a clean export.</p></article>
-          <article class="use-case reveal"><span class="use-case-number">05</span><h3>Concept trailers and pitch pieces.</h3><p>Make the idea tangible enough to discuss, react to, and improve with a creative team.</p></article>
-          <article class="use-case reveal"><span class="use-case-number">06</span><h3>AI-assisted visual development.</h3><p>Keep prompting, framing, material exploration, and image-to-video iteration in one production-minded desktop workflow.</p></article>
-        </div>
-      </section>
-
-      <section class="section" id="download">
-        <div class="cta-panel reveal">
-          <div>
-            <div class="section-kicker">Step into the stage</div>
-            <h2>Make the next frame <em>intentional.</em></h2>
-            <p>Download Ania3D for macOS, open the help when you need it, or explore the public repository to see what is being built.</p>
-          </div>
-          <div class="cta-actions">
-            <a class="button button-primary" href="https://github.com/Infinitai-cn/Ania/releases/latest" target="_blank" rel="noreferrer">Download Ania3D <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="https://github.com/Infinitai-cn/Ania/blob/main/Aniahelp.md" target="_blank" rel="noreferrer">Open Help <span aria-hidden="true">↗</span></a>
-            <a class="button button-quiet" href="https://github.com/Infinitai-cn/Ania" target="_blank" rel="noreferrer">View GitHub repo <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p>© 2026 Infinitai · Ania3D</p>
-      <div class="footer-links">
-        <a class="footer-link" href="https://github.com/Infinitai-cn/Ania" target="_blank" rel="noreferrer">GitHub</a>
-        <a class="footer-link" href="https://github.com/Infinitai-cn/Ania/blob/main/Aniahelp.md" target="_blank" rel="noreferrer">Help</a>
-        <a class="footer-link" href="https://github.com/Infinitai-cn/Ania/releases/latest" target="_blank" rel="noreferrer">Download</a>
+        </article>
       </div>
-    </footer>
-  </div>
+
+      <div class="table-wrap reveal">
+        <table class="compare-table">
+          <caption class="sr-only">Feature comparison between AniaCE and AniaPRO</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col" class="cell col-ce">AniaCE</th>
+              <th scope="col" class="cell col-pro">AniaPRO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group"><th scope="colgroup" colspan="3">The stage — shared by both editions</th></tr>
+            <tr><th scope="row" class="feature">3D viewport and raster preview</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Path tracing on WebGPU</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Import — models, backgrounds, sprites, textures, text</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Characters and Motion</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Scene, camera views and camera moves</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Lights, environments and shadows</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Objects, materials and textures</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Media Gallery</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Saved scenes</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">PNG stills and MP4 sequences</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+
+            <tr class="group"><th scope="colgroup" colspan="3">AI inside the app</th></tr>
+            <tr><th scope="row" class="feature"><strong>Generate</strong> — AI images and video in-app</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="no" aria-label="Not included">—</span></td></tr>
+            <tr><th scope="row" class="feature"><strong>LLM Providers</strong> — prompt enhancement, your own key</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="no" aria-label="Not included">—</span></td></tr>
+            <tr><th scope="row" class="feature"><strong>Media Providers</strong> — image and video providers, your own key</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="no" aria-label="Not included">—</span></td></tr>
+            <tr><th scope="row" class="feature"><strong>Models Downloads</strong> — local Ollama models</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="no" aria-label="Not included">—</span></td></tr>
+
+            <tr class="group"><th scope="colgroup" colspan="3">Fx panel</th></tr>
+            <tr><th scope="row" class="feature">Lens control</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Color filters</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Water, Fog, Volumetric Fog, Dust, Rain, Snow</th><td class="cell"><span class="no" aria-label="Not included">—</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Grass, Trees, Terrain, Rugged terrain</th><td class="cell"><span class="no" aria-label="Not included">—</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Clouds, God Rays, Flying Birds, Flashlight</th><td class="cell"><span class="no" aria-label="Not included">—</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Base weathering, borderPands</th><td class="cell"><span class="no" aria-label="Not included">—</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+
+            <tr class="group"><th scope="colgroup" colspan="3">Licence and price</th></tr>
+            <tr><th scope="row" class="feature">Price</th><td class="cell"><span class="partial">Free</span></td><td class="cell"><span class="partial">Paid · Mac App Store</span></td></tr>
+            <tr><th scope="row" class="feature">Source code</th><td class="cell"><span class="partial">Open source</span></td><td class="cell"><span class="no" aria-label="Not included">—</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note reveal">AniaCE ships no key of its own: you pick the provider and paste your own API key, so the key, the account and the billing stay yours. AniaPRO makes no request to any generation or language-model endpoint.</p>
+    </section>
+
+    <section class="section" id="sidebar">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Inside the sidebar</div>
+          <h2>Every panel, <em>section by section.</em></h2>
+        </div>
+        <p class="section-lead">The floating sidebar is the instrument panel. Pick a section to see what it does and the three screenshots that show it at work. Sections marked <strong>CE</strong> belong to AniaCE only.</p>
+      </div>
+
+      <div class="tabbar" role="tablist" aria-label="Sidebar sections">
+        <button class="tab" type="button" role="tab" id="tab-import" aria-controls="panel-import" aria-selected="true" data-tab="import">Import</button>
+        <button class="tab" type="button" role="tab" id="tab-characters" aria-controls="panel-characters" aria-selected="false" tabindex="-1" data-tab="characters">Characters</button>
+        <button class="tab" type="button" role="tab" id="tab-motion" aria-controls="panel-motion" aria-selected="false" tabindex="-1" data-tab="motion">Motion</button>
+        <button class="tab" type="button" role="tab" id="tab-scene" aria-controls="panel-scene" aria-selected="false" tabindex="-1" data-tab="scene">Scene</button>
+        <button class="tab" type="button" role="tab" id="tab-generate" aria-controls="panel-generate" aria-selected="false" tabindex="-1" data-tab="generate">Generate <span class="tab-tag">CE</span></button>
+        <button class="tab" type="button" role="tab" id="tab-lights" aria-controls="panel-lights" aria-selected="false" tabindex="-1" data-tab="lights">Lights</button>
+        <button class="tab" type="button" role="tab" id="tab-path-tracing" aria-controls="panel-path-tracing" aria-selected="false" tabindex="-1" data-tab="path-tracing">Path tracing</button>
+        <button class="tab" type="button" role="tab" id="tab-fx" aria-controls="panel-fx" aria-selected="false" tabindex="-1" data-tab="fx">Fx</button>
+        <button class="tab" type="button" role="tab" id="tab-objects" aria-controls="panel-objects" aria-selected="false" tabindex="-1" data-tab="objects">Objects</button>
+        <button class="tab" type="button" role="tab" id="tab-llm-providers" aria-controls="panel-llm-providers" aria-selected="false" tabindex="-1" data-tab="llm-providers">LLM Providers <span class="tab-tag">CE</span></button>
+        <button class="tab" type="button" role="tab" id="tab-media-providers" aria-controls="panel-media-providers" aria-selected="false" tabindex="-1" data-tab="media-providers">Media Providers <span class="tab-tag">CE</span></button>
+        <button class="tab" type="button" role="tab" id="tab-models-downloads" aria-controls="panel-models-downloads" aria-selected="false" tabindex="-1" data-tab="models-downloads">Models Downloads <span class="tab-tag">CE</span></button>
+        <button class="tab" type="button" role="tab" id="tab-media-gallery" aria-controls="panel-media-gallery" aria-selected="false" tabindex="-1" data-tab="media-gallery">Media Gallery</button>
+        <button class="tab" type="button" role="tab" id="tab-saved" aria-controls="panel-saved" aria-selected="false" tabindex="-1" data-tab="saved">Saved</button>
+      </div>
+
+      <article class="panel" role="tabpanel" id="panel-import" aria-labelledby="tab-import">
+        <div class="panel-copy">
+          <span class="badge">Both editions</span>
+          <h3>Import</h3>
+          <p>Everything that enters the stage starts here: 3D models, backgrounds, sprites, textures and 3D text. Files are copied into Ania's own asset library, with their licence and textures beside them, so a scene keeps working after the original folder moves.</p>
+          <ul class="panel-points">
+            <li><strong>3D model</strong> — import a <code>.glb</code> or a <code>.gltf</code> folder from disk or your library.</li>
+            <li><strong>Background</strong> — add or replace the scene backdrop.</li>
+            <li><strong>Sprite</strong> — up to three 2D layers in the shot.</li>
+            <li><strong>Search Textures</strong> — Poly Haven, ambientCG and ShareTex, applied to a surface.</li>
+            <li><strong>Add text</strong> — 3D text placed straight into the scene.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/import-01.png" alt="Import panel with its five actions" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Import panel with its five actions</span><code>assets/screenshots/import-01.png</code></span></span>
+            </div>
+            <figcaption>Import panel with its five actions</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/import-02.png" alt="A model imported with its textures and licence" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">A model imported with its textures and licence</span><code>assets/screenshots/import-02.png</code></span></span>
+            </div>
+            <figcaption>A model imported with its textures and licence</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/import-03.png" alt="Texture search applied to a surface" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Texture search applied to a surface</span><code>assets/screenshots/import-03.png</code></span></span>
+            </div>
+            <figcaption>Texture search applied to a surface</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-characters" aria-labelledby="tab-characters" hidden>
+        <div class="panel-copy">
+          <span class="badge">Both editions</span>
+          <h3>Characters</h3>
+          <p>Rigged bodies to block a shot with before a single frame is generated. Two bodies ship with the stage, each in its own file, and imported models can bring their own animation clips.</p>
+          <ul class="panel-points">
+            <li><strong>Pose and scale</strong> a body in the scene, saved with the scene.</li>
+            <li><strong>Two bundled bodies</strong>, each in its own file.</li>
+            <li><strong>Imported models</strong> keep and play their own animation clips.</li>
+            <li><strong>The library folder</strong> is yours to edit and extend.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/characters-01.png" alt="Character controls in the sidebar" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Character controls in the sidebar</span><code>assets/screenshots/characters-01.png</code></span></span>
+            </div>
+            <figcaption>Character controls in the sidebar</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/characters-02.png" alt="A posed body blocking the shot" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">A posed body blocking the shot</span><code>assets/screenshots/characters-02.png</code></span></span>
+            </div>
+            <figcaption>A posed body blocking the shot</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/characters-03.png" alt="An imported animation clip playing" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">An imported animation clip playing</span><code>assets/screenshots/characters-03.png</code></span></span>
+            </div>
+            <figcaption>An imported animation clip playing</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-motion" aria-labelledby="tab-motion" hidden>
+        <div class="panel-copy">
+          <span class="badge">Both editions</span>
+          <h3>Motion</h3>
+          <p>Move things over time. Motion keyframes an object's position, rotation and scale so props, lights and characters travel while the camera shoots — and it works alongside the camera moves in Scene.</p>
+          <ul class="panel-points">
+            <li><strong>Keyframe</strong> position, rotation and scale.</li>
+            <li><strong>Scrub and preview</strong> the move in the viewport.</li>
+            <li><strong>Moves travel</strong> with the saved scene.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/motion-01.png" alt="Motion panel for the selected object" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Motion panel for the selected object</span><code>assets/screenshots/motion-01.png</code></span></span>
+            </div>
+            <figcaption>Motion panel for the selected object</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/motion-02.png" alt="Keyframes placed along the timeline" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Keyframes placed along the timeline</span><code>assets/screenshots/motion-02.png</code></span></span>
+            </div>
+            <figcaption>Keyframes placed along the timeline</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/motion-03.png" alt="A moving object previewed in the viewport" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">A moving object previewed in the viewport</span><code>assets/screenshots/motion-03.png</code></span></span>
+            </div>
+            <figcaption>A moving object previewed in the viewport</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-scene" aria-labelledby="tab-scene" hidden>
+        <div class="panel-copy">
+          <span class="badge">Both editions</span>
+          <h3>Scene</h3>
+          <p>The shot itself: aspect ratio, frame rate, duration and the camera. Save up to eight camera views, pick a movement preset, chain moves, set speed and duration, then preview the take before you export it.</p>
+          <ul class="panel-points">
+            <li><strong>Aspect ratio, frame rate and duration.</strong></li>
+            <li><strong>Eight saved camera views.</strong></li>
+            <li><strong>Movement presets</strong>, chained moves, speed, tilt and shake.</li>
+            <li><strong>Look-at and aim controls</strong> for the active camera.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/scene-01.png" alt="Camera views and movement presets" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Camera views and movement presets</span><code>assets/screenshots/scene-01.png</code></span></span>
+            </div>
+            <figcaption>Camera views and movement presets</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/scene-02.png" alt="Movement editor with speed and duration" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Movement editor with speed and duration</span><code>assets/screenshots/scene-02.png</code></span></span>
+            </div>
+            <figcaption>Movement editor with speed and duration</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/scene-03.png" alt="Framing a take in the viewport" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Framing a take in the viewport</span><code>assets/screenshots/scene-03.png</code></span></span>
+            </div>
+            <figcaption>Framing a take in the viewport</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-generate" aria-labelledby="tab-generate" hidden>
+        <div class="panel-copy">
+          <span class="badge ce">AniaCE only</span>
+          <h3>Generate</h3>
+          <p>Capture the viewport, write a prompt, and an AI image or video model returns a finished still or clip to the Media Gallery. First frames, last frames and numbered reference images keep the shot continuous between takes.</p>
+          <ul class="panel-points">
+            <li><strong>Modes</strong> — Text→Image, Image→Image, Text→Video, Image→Video.</li>
+            <li><strong>First frame, last frame</strong> and numbered reference slots.</li>
+            <li><strong>Enhance prompt</strong> with the LLM you selected.</li>
+            <li><strong>BYOK</strong> — your provider, your key, your billing.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/generate-01.png" alt="Generate panel with mode, prompt and options" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Generate panel with mode, prompt and options</span><code>assets/screenshots/generate-01.png</code></span></span>
+            </div>
+            <figcaption>Generate panel with mode, prompt and options</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/generate-02.png" alt="Reference slots and first / last frame" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Reference slots and first / last frame</span><code>assets/screenshots/generate-02.png</code></span></span>
+            </div>
+            <figcaption>Reference slots and first / last frame</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/generate-03.png" alt="A generated result ready to save or animate" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">A generated result ready to save or animate</span><code>assets/screenshots/generate-03.png</code></span></span>
+            </div>
+            <figcaption>A generated result ready to save or animate</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-lights" aria-labelledby="tab-lights" hidden>
+        <div class="panel-copy">
+          <span class="badge">Both editions</span>
+          <h3>Lights</h3>
+          <p>Light it like a set. Choose a procedural environment or an HDRI, balance ambient and sun intensity, add point, spot, directional or area lights, and shape the shadows — every value saved with the scene.</p>
+          <ul class="panel-points">
+            <li><strong>Procedural environments</strong> and the HDRI library.</li>
+            <li><strong>Ambient, sun and exposure</strong> balance.</li>
+            <li><strong>Scene lights</strong> with colour, intensity and shadows.</li>
+            <li><strong>Shadow plane and catcher</strong> controls.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/lights-01.png" alt="Environment and HDRI picker" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Environment and HDRI picker</span><code>assets/screenshots/lights-01.png</code></span></span>
+            </div>
+            <figcaption>Environment and HDRI picker</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/lights-02.png" alt="Sun, ambient and shadow controls" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Sun, ambient and shadow controls</span><code>assets/screenshots/lights-02.png</code></span></span>
+            </div>
+            <figcaption>Sun, ambient and shadow controls</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/lights-03.png" alt="Scene lights placed in the shot" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Scene lights placed in the shot</span><code>assets/screenshots/lights-03.png</code></span></span>
+            </div>
+            <figcaption>Scene lights placed in the shot</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-path-tracing" aria-labelledby="tab-path-tracing" hidden>
+        <div class="panel-copy">
+          <span class="badge">Both editions</span>
+          <h3>Path tracing</h3>
+          <p>Switch from raster preview to physically based path tracing on WebGPU. Set samples and light bounces, choose Quality, Fast or Turbo resolution, and render the final still or sequence frame by frame.</p>
+          <ul class="panel-points">
+            <li><strong>WebGPU path tracer</strong> with denoising.</li>
+            <li><strong>Samples, light bounces</strong> and PT resolution.</li>
+            <li><strong>Path trace grass, water</strong> and subsurface scattering.</li>
+            <li><strong>PNG stills and MP4 sequences</strong> from the traced frame.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/path-tracing-01.png" alt="Path tracing panel with quality controls" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Path tracing panel with quality controls</span><code>assets/screenshots/path-tracing-01.png</code></span></span>
+            </div>
+            <figcaption>Path tracing panel with quality controls</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/path-tracing-02.png" alt="A converged path-traced frame" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">A converged path-traced frame</span><code>assets/screenshots/path-tracing-02.png</code></span></span>
+            </div>
+            <figcaption>A converged path-traced frame</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/path-tracing-03.png" alt="Path-traced export settings" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Path-traced export settings</span><code>assets/screenshots/path-tracing-03.png</code></span></span>
+            </div>
+            <figcaption>Path-traced export settings</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-fx" aria-labelledby="tab-fx" hidden>
+        <div class="panel-copy">
+          <span class="badge mixed">AniaPRO: full Fx · AniaCE: Lens + Color</span>
+          <h3>Fx</h3>
+          <p>The atmosphere and finish layer. AniaPRO ships the complete Fx panel; AniaCE keeps Lens control and Color filters.</p>
+          <ul class="panel-points">
+            <li><strong>AniaPRO</strong> — Water, Fog, Volumetric Fog, Dust, Rain, Snow, Grass, Trees, Terrain, Rugged terrain, Clouds, God Rays, Flying Birds, Flashlight, Base weathering, borderPands, Lens control and Color filters.</li>
+            <li><strong>AniaCE</strong> — Lens control and Color filters.</li>
+            <li><strong>Every effect</strong> saves with the scene and renders in raster and path-traced output.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/fx-01.png" alt="Fx panel with its effect cards" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Fx panel with its effect cards</span><code>assets/screenshots/fx-01.png</code></span></span>
+            </div>
+            <figcaption>Fx panel with its effect cards</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/fx-02.png" alt="Water, fog and weather in the shot" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Water, fog and weather in the shot</span><code>assets/screenshots/fx-02.png</code></span></span>
+            </div>
+            <figcaption>Water, fog and weather in the shot</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/fx-03.png" alt="Lens control and colour filters" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Lens control and colour filters</span><code>assets/screenshots/fx-03.png</code></span></span>
+            </div>
+            <figcaption>Lens control and colour filters</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-objects" aria-labelledby="tab-objects" hidden>
+        <div class="panel-copy">
+          <span class="badge">Both editions</span>
+          <h3>Objects</h3>
+          <p>The scene's contents live here. Select a component in the list or in the viewport, then edit its transform, its materials and its textures — model materials stay with the model, and every override is saved with the scene.</p>
+          <ul class="panel-points">
+            <li><strong>Component list</strong> with type, name, position and rotation.</li>
+            <li><strong>Material controls</strong> read from the model itself.</li>
+            <li><strong>Texture properties</strong> per material and slot, with Invert and Reset.</li>
+            <li><strong>Shadow plane, walkable</strong> and inline object controls.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/objects-01.png" alt="Components list in the sidebar" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Components list in the sidebar</span><code>assets/screenshots/objects-01.png</code></span></span>
+            </div>
+            <figcaption>Components list in the sidebar</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/objects-02.png" alt="Material and texture controls" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Material and texture controls</span><code>assets/screenshots/objects-02.png</code></span></span>
+            </div>
+            <figcaption>Material and texture controls</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/objects-03.png" alt="An object selected in the viewport" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">An object selected in the viewport</span><code>assets/screenshots/objects-03.png</code></span></span>
+            </div>
+            <figcaption>An object selected in the viewport</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-llm-providers" aria-labelledby="tab-llm-providers" hidden>
+        <div class="panel-copy">
+          <span class="badge ce">AniaCE only</span>
+          <h3>LLM Providers</h3>
+          <p>Choose the language model behind Enhance prompt. Add your own key for a remote provider, or connect a local Ollama server — Ania ships no key of its own and keeps yours on this Mac.</p>
+          <ul class="panel-points">
+            <li><strong>Remote providers</strong> with your own API key.</li>
+            <li><strong>Ollama Local</strong> for fully local prompting.</li>
+            <li><strong>Thinking controls</strong> where the provider supports them.</li>
+            <li><strong>Key, account and billing</strong> stay yours.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/llm-providers-01.png" alt="LLM provider list with the active provider" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">LLM provider list with the active provider</span><code>assets/screenshots/llm-providers-01.png</code></span></span>
+            </div>
+            <figcaption>LLM provider list with the active provider</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/llm-providers-02.png" alt="Provider card with address and API key" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Provider card with address and API key</span><code>assets/screenshots/llm-providers-02.png</code></span></span>
+            </div>
+            <figcaption>Provider card with address and API key</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/llm-providers-03.png" alt="Enhance prompt at work in Generate" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Enhance prompt at work in Generate</span><code>assets/screenshots/llm-providers-03.png</code></span></span>
+            </div>
+            <figcaption>Enhance prompt at work in Generate</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-media-providers" aria-labelledby="tab-media-providers" hidden>
+        <div class="panel-copy">
+          <span class="badge ce">AniaCE only</span>
+          <h3>Media Providers</h3>
+          <p>Choose the image and video providers that fit the take. Each card holds its own key, address and model list, and the Generate panel reads the selected provider's real capabilities before offering a mode or a resolution.</p>
+          <ul class="panel-points">
+            <li><strong>Kling, MiniMax, ComfyUI, Seedance, BFL, Wan, LTX</strong> and more.</li>
+            <li><strong>Per-provider</strong> API key, address and model.</li>
+            <li><strong>Modes and resolutions</strong> read from the provider.</li>
+            <li><strong>Aspect ratio, duration, audio</strong> and multi-scene options.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/media-providers-01.png" alt="Media provider cards" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Media provider cards</span><code>assets/screenshots/media-providers-01.png</code></span></span>
+            </div>
+            <figcaption>Media provider cards</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/media-providers-02.png" alt="Provider configuration and model list" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Provider configuration and model list</span><code>assets/screenshots/media-providers-02.png</code></span></span>
+            </div>
+            <figcaption>Provider configuration and model list</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/media-providers-03.png" alt="Options read from the selected provider" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Options read from the selected provider</span><code>assets/screenshots/media-providers-03.png</code></span></span>
+            </div>
+            <figcaption>Options read from the selected provider</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-models-downloads" aria-labelledby="tab-models-downloads" hidden>
+        <div class="panel-copy">
+          <span class="badge ce">AniaCE only</span>
+          <h3>Models Downloads</h3>
+          <p>Browse the Ollama library and download local models for prompt enhancement. Search, pick a tag, watch the transfer and progress, then select the model in your LLM provider.</p>
+          <ul class="panel-points">
+            <li><strong>Ollama online library</strong> with search.</li>
+            <li><strong>Model cards</strong> with names, descriptions and tags.</li>
+            <li><strong>Live progress</strong> with downloaded and remaining size.</li>
+            <li><strong>Appears when Ollama Local</strong> is the selected provider.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/models-downloads-01.png" alt="Ollama library and search" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Ollama library and search</span><code>assets/screenshots/models-downloads-01.png</code></span></span>
+            </div>
+            <figcaption>Ollama library and search</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/models-downloads-02.png" alt="Model card with tag picker" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Model card with tag picker</span><code>assets/screenshots/models-downloads-02.png</code></span></span>
+            </div>
+            <figcaption>Model card with tag picker</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/models-downloads-03.png" alt="A download in progress" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">A download in progress</span><code>assets/screenshots/models-downloads-03.png</code></span></span>
+            </div>
+            <figcaption>A download in progress</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-media-gallery" aria-labelledby="tab-media-gallery" hidden>
+        <div class="panel-copy">
+          <span class="badge">Both editions</span>
+          <h3>Media Gallery</h3>
+          <p>Everything the app has received and everything you have imported, in its own draggable window. Browse images and videos, open a full-size preview, read the prompt behind a result, save it to disk or place it back in the scene.</p>
+          <ul class="panel-points">
+            <li><strong>Images and Videos</strong> tabs with a thumbnail grid.</li>
+            <li><strong>Full-size preview</strong> with playback controls.</li>
+            <li><strong>Save to Disk, Import to Scene</strong> and Prompt.</li>
+            <li><strong>In AniaCE</strong> — F.Frame and L.Frame send a still straight to Generate.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/media-gallery-01.png" alt="Media Gallery window with thumbnails" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Media Gallery window with thumbnails</span><code>assets/screenshots/media-gallery-01.png</code></span></span>
+            </div>
+            <figcaption>Media Gallery window with thumbnails</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/media-gallery-02.png" alt="Full-size preview with prompt" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Full-size preview with prompt</span><code>assets/screenshots/media-gallery-02.png</code></span></span>
+            </div>
+            <figcaption>Full-size preview with prompt</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/media-gallery-03.png" alt="Sending a frame back to the scene" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Sending a frame back to the scene</span><code>assets/screenshots/media-gallery-03.png</code></span></span>
+            </div>
+            <figcaption>Sending a frame back to the scene</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-saved" aria-labelledby="tab-saved" hidden>
+        <div class="panel-copy">
+          <span class="badge">Both editions</span>
+          <h3>Saved</h3>
+          <p>Saved scenes live here. Each row shows the scene's title and aspect ratio — click to load it, search to filter, or delete with confirmation. Saving again creates a new row, and nothing is autosaved: if it is not in this list, it is not saved.</p>
+          <ul class="panel-points">
+            <li><strong>Load, search and delete</strong> saved scenes.</li>
+            <li><strong>Title and aspect ratio</strong> on every row.</li>
+            <li><strong>Scene content and scene settings</strong> travel with it.</li>
+            <li><strong>File → Save scene</strong> is the only way in.</li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/saved-01.png" alt="Saved scenes list" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Saved scenes list</span><code>assets/screenshots/saved-01.png</code></span></span>
+            </div>
+            <figcaption>Saved scenes list</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/saved-02.png" alt="Saving a scene with its title" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Saving a scene with its title</span><code>assets/screenshots/saved-02.png</code></span></span>
+            </div>
+            <figcaption>Saving a scene with its title</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img src="assets/screenshots/saved-03.png" alt="Reopening a saved scene" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Reopening a saved scene</span><code>assets/screenshots/saved-03.png</code></span></span>
+            </div>
+            <figcaption>Reopening a saved scene</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Raster → AI</div>
+          <h2>One plate. <em>Two worlds.</em></h2>
+        </div>
+        <p class="section-lead">Every shot starts as a raw Ania raster: real geometry, real lights, a real camera. Drag the divider to see the same frame after the AI pass — composition, lighting and camera stay exactly where you put them.</p>
+      </div>
+
+      <div class="gallery-shell reveal">
+        <div class="compare-stage" id="compare" role="slider" tabindex="0" aria-label="Reveal the AI-generated image over the raw raster" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="compare-layer compare-raster" id="layer-raster">
+            <img id="compare-raster-img" src="assets/gallery/compare-01-raster.jpg" alt="Raw Ania raster render of the shot" draggable="false" onerror="this.closest('.compare-layer').classList.add('is-missing')">
+            <span class="compare-placeholder" aria-hidden="true"><strong>Raw raster</strong><code id="compare-raster-path">assets/gallery/compare-01-raster.jpg</code></span>
+          </div>
+          <div class="compare-layer compare-ai" id="layer-ai">
+            <img id="compare-ai-img" src="assets/gallery/compare-01-ai.jpg" alt="AI-generated image made from the same raster" draggable="false" onerror="this.closest('.compare-layer').classList.add('is-missing')">
+            <span class="compare-placeholder" aria-hidden="true"><strong>AI generated</strong><code id="compare-ai-path">assets/gallery/compare-01-ai.jpg</code></span>
+          </div>
+          <span class="compare-tag raster">Raw raster</span>
+          <span class="compare-tag ai">AI generated</span>
+          <div class="compare-divider">
+            <span class="compare-handle" aria-hidden="true">
+              <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 1 1 6l5 5M14 1l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="compare-takes" role="group" aria-label="Comparison takes">
+          <button class="take-btn" type="button" aria-pressed="true" data-raster="assets/gallery/compare-01-raster.jpg" data-ai="assets/gallery/compare-01-ai.jpg" data-alt-raster="Raw Ania raster render — character shot" data-alt-ai="AI-generated character shot from the same raster"><span class="take-num">01</span>Character shot</button>
+          <button class="take-btn" type="button" aria-pressed="false" data-raster="assets/gallery/compare-02-raster.jpg" data-ai="assets/gallery/compare-02-ai.jpg" data-alt-raster="Raw Ania raster render — environment shot" data-alt-ai="AI-generated environment shot from the same raster"><span class="take-num">02</span>Environment shot</button>
+          <button class="take-btn" type="button" aria-pressed="false" data-raster="assets/gallery/compare-03-raster.jpg" data-ai="assets/gallery/compare-03-ai.jpg" data-alt-raster="Raw Ania raster render — product shot" data-alt-ai="AI-generated product shot from the same raster"><span class="take-num">03</span>Product shot</button>
+        </div>
+
+        <p class="compare-caption">Left of the handle: the raw raster plate from Ania. Right of the handle: the AI-generated image of the same plate. Drag the handle, or focus it and use the arrow keys.</p>
+      </div>
+
+      <div class="artists-note reveal">
+        <span class="artists-note-mark" aria-hidden="true">✳</span>
+        <p><strong>Support the 3D artists.</strong> Most models on the stage were made by independent artists and shared for free. Credit them when a free model appears in your AI images and videos — and buy their more powerful models when a shot goes professional.</p>
+      </div>
+
+      <div class="cta-panel reveal" id="download">
+        <div>
+          <div class="section-kicker">Step into the stage</div>
+          <h2>Make the next frame <em>intentional.</em></h2>
+          <p>Download AniaCE free from GitHub, or get AniaPRO with the full effects stage on the Mac App Store. Both ship with the complete manual — open Help from the app or read it online.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-teal" href="https://github.com/Infinitai-cn/Ania/releases/latest" target="_blank" rel="noreferrer">Download AniaCE <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" href="#" data-placeholder="Mac App Store URL">Get AniaPRO on the Mac App Store <span class="arrow" aria-hidden="true">↗</span></a>
+          <div class="cta-links">
+            <a href="https://infinitai-cn.github.io/Ania/" target="_blank" rel="noreferrer">Open Help ↗</a>
+            <a href="https://github.com/Infinitai-cn/Ania" target="_blank" rel="noreferrer">View GitHub repo ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-identity">
+      <p>© 2026 Infinitai 英芬妮迪科技有限公司 · Ania</p>
+      <p class="footer-address">广州市天河区荷光路137号103房A309房 · Guangzhou, China</p>
+      <p class="footer-address"><a href="mailto:contact@infinitai.studio">contact@infinitai.studio</a></p>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/Infinitai-cn/Ania" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://infinitai-cn.github.io/Ania/" target="_blank" rel="noreferrer">Help</a>
+      <a href="https://infinitai-cn.github.io/Ania/privacy.html" target="_blank" rel="noreferrer">Privacy Policy</a>
+      <a href="https://infinitai-cn.github.io/Ania/eula.html" target="_blank" rel="noreferrer">EULA</a>
+      <a href="https://github.com/Infinitai-cn/Ania/releases/latest" target="_blank" rel="noreferrer">AniaCE releases</a>
+    </div>
+  </footer>
 
   <script>
-    const menuToggle = document.querySelector('.menu-toggle');
-    const navigation = document.querySelector('.nav');
+    (function () {
+      const header = document.getElementById('site-header');
+      const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
 
-    menuToggle?.addEventListener('click', () => {
-      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', String(!isOpen));
-      navigation?.classList.toggle('is-open', !isOpen);
-    });
-
-    navigation?.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        menuToggle?.setAttribute('aria-expanded', 'false');
-        navigation.classList.remove('is-open');
+      const menuToggle = document.querySelector('.menu-toggle');
+      const navigation = document.getElementById('site-nav');
+      menuToggle.addEventListener('click', () => {
+        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!isOpen));
+        navigation.classList.toggle('is-open', !isOpen);
+        header.classList.toggle('menu-open', !isOpen);
       });
-    });
-
-    const revealItems = document.querySelectorAll('.reveal');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      revealItems.forEach((item) => item.classList.add('is-visible'));
-    } else {
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
+      navigation.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          menuToggle.setAttribute('aria-expanded', 'false');
+          navigation.classList.remove('is-open');
+          header.classList.remove('menu-open');
         });
-      }, { threshold: .12 });
-      revealItems.forEach((item) => revealObserver.observe(item));
-    }
+      });
 
-    const workflowSteps = [...document.querySelectorAll('.workflow-step')];
-    const progressItems = [...document.querySelectorAll('.journey-progress i')];
+      const heroVideo = document.getElementById('hero-video');
+      const heroTag = document.getElementById('hero-placeholder-tag');
+      if (heroVideo && heroTag) {
+        heroVideo.addEventListener('playing', () => { heroTag.hidden = true; });
+      }
 
-    if ('IntersectionObserver' in window) {
-      const workflowObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const step = Number(entry.target.dataset.step || 1);
-          workflowSteps.forEach((item) => item.classList.toggle('is-active', item === entry.target));
-          progressItems.forEach((item, index) => item.classList.toggle('active', index < step));
+      const revealItems = document.querySelectorAll('.reveal');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      } else {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .1, rootMargin: '0px 0px -6% 0px' });
+        revealItems.forEach((item) => revealObserver.observe(item));
+      }
+
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+      function activateTab(tab) {
+        tabs.forEach((item, index) => {
+          const active = item === tab;
+          item.setAttribute('aria-selected', String(active));
+          item.tabIndex = active ? 0 : -1;
+          panels[index].hidden = !active;
         });
-      }, { rootMargin: '-30% 0px -52% 0px', threshold: 0 });
-      workflowSteps.forEach((step) => workflowObserver.observe(step));
-    } else {
-      workflowSteps.forEach((item) => item.classList.add('is-active'));
-      progressItems.forEach((item) => item.classList.add('active'));
-    }
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (event) => {
+          let next = index;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          tabs[next].focus();
+          activateTab(tabs[next]);
+        });
+      });
+
+      const stage = document.getElementById('compare');
+      const rasterImg = document.getElementById('compare-raster-img');
+      const aiImg = document.getElementById('compare-ai-img');
+      const rasterPath = document.getElementById('compare-raster-path');
+      const aiPath = document.getElementById('compare-ai-path');
+      const rasterLayer = document.getElementById('layer-raster');
+      const aiLayer = document.getElementById('layer-ai');
+      const takeButtons = Array.from(document.querySelectorAll('.take-btn'));
+      let pos = 50;
+      let dragging = false;
+
+      function setPos(value) {
+        pos = Math.min(100, Math.max(0, value));
+        stage.style.setProperty('--pos', pos + '%');
+        stage.setAttribute('aria-valuenow', String(Math.round(pos)));
+      }
+
+      function updateFromPointer(clientX) {
+        const rect = stage.getBoundingClientRect();
+        setPos(((clientX - rect.left) / rect.width) * 100);
+      }
+
+      stage.addEventListener('pointerdown', (event) => {
+        dragging = true;
+        try { stage.setPointerCapture(event.pointerId); } catch (error) {}
+        updateFromPointer(event.clientX);
+      });
+      stage.addEventListener('pointermove', (event) => {
+        if (dragging) updateFromPointer(event.clientX);
+      });
+      function endDrag(event) {
+        if (!dragging) return;
+        dragging = false;
+        try { stage.releasePointerCapture(event.pointerId); } catch (error) {}
+      }
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+      stage.addEventListener('keydown', (event) => {
+        const step = event.shiftKey ? 10 : 2;
+        if (event.key === 'ArrowLeft') setPos(pos - step);
+        else if (event.key === 'ArrowRight') setPos(pos + step);
+        else if (event.key === 'Home') setPos(0);
+        else if (event.key === 'End') setPos(100);
+        else return;
+        event.preventDefault();
+      });
+
+      takeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          takeButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+          const raster = button.dataset.raster;
+          const ai = button.dataset.ai;
+          rasterLayer.classList.remove('is-missing');
+          aiLayer.classList.remove('is-missing');
+          rasterImg.src = raster;
+          aiImg.src = ai;
+          rasterImg.alt = button.dataset.altRaster || '';
+          aiImg.alt = button.dataset.altAi || '';
+          rasterPath.textContent = raster;
+          aiPath.textContent = ai;
+          setPos(50);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
