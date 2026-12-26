@@ -988,7 +988,7 @@
       display: grid;
       grid-template-columns: minmax(0, .82fr) minmax(0, 1.35fr);
       gap: clamp(1.5rem, 3.2vw, 2.8rem);
-      align-items: start;
+      align-items: stretch;
       padding: clamp(1.4rem, 3vw, 2.5rem);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
@@ -1095,21 +1095,27 @@
 
     .shots {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: .85rem;
     }
 
     .shot {
       margin: 0;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
     }
 
     .shot-frame {
       position: relative;
-      aspect-ratio: 16 / 10;
+      flex: 1 1 auto;
+      min-height: 0;
       border-radius: var(--radius-sm);
       border: 1px dashed var(--line-strong);
-      background: #0b1219;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(215, 169, 74, .14), transparent 52%),
+        radial-gradient(circle at 12% 88%, rgba(100, 199, 201, .12), transparent 52%),
+        linear-gradient(160deg, #101a23, #0a1017);
       overflow: hidden;
     }
 
@@ -1119,52 +1125,11 @@
       z-index: 2;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
 
     .shot.is-missing img {
       display: none;
-    }
-
-    .shot-placeholder {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: .8rem;
-      background:
-        radial-gradient(circle at 82% 12%, rgba(215, 169, 74, .14), transparent 52%),
-        radial-gradient(circle at 12% 88%, rgba(100, 199, 201, .12), transparent 52%),
-        linear-gradient(160deg, #101a23, #0a1017);
-      text-align: left;
-    }
-
-    .shot-placeholder .num {
-      font-family: var(--mono);
-      font-size: .66rem;
-      font-weight: 600;
-      letter-spacing: .14em;
-      color: var(--gold-bright);
-    }
-
-    .shot-placeholder .ph-title {
-      display: block;
-      color: var(--ink);
-      font-size: .78rem;
-      font-weight: 600;
-      line-height: 1.35;
-      margin-bottom: .3rem;
-    }
-
-    .shot-placeholder code {
-      display: block;
-      font-family: var(--mono);
-      font-size: .62rem;
-      line-height: 1.4;
-      color: var(--ink-muted);
-      word-break: break-all;
     }
 
     .shot figcaption {
@@ -1429,6 +1394,82 @@
       font-weight: 600;
     }
 
+    .model-credits {
+      margin-top: 1rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(20, 28, 36, .42);
+    }
+
+    .model-credits-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1rem;
+    }
+
+    .model-credits-head a {
+      color: var(--ink-muted);
+      font-size: .76rem;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .model-credits-head a:hover {
+      color: var(--gold-bright);
+    }
+
+    .model-credits-note {
+      margin: .65rem 0 0;
+      color: var(--ink-muted);
+      font-size: .8rem;
+      line-height: 1.55;
+    }
+
+    .model-credits-list {
+      margin: .9rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: .55rem;
+    }
+
+    .model-credits-list li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .3rem .6rem;
+      color: var(--ink-muted);
+      font-size: .84rem;
+      line-height: 1.5;
+    }
+
+    .model-credits-list a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .model-credits-list a:hover {
+      color: var(--gold-bright);
+    }
+
+    .model-credits-list .model-credits-model {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .model-credits-list .model-credits-cc {
+      padding: .1rem .45rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--gold);
+      font-size: .7rem;
+      letter-spacing: .03em;
+    }
+
     .cta-panel {
       position: relative;
       margin-top: 2rem;
@@ -1577,6 +1618,15 @@
 
       .panel {
         grid-template-columns: 1fr;
+      }
+
+      .shot-frame {
+        flex: none;
+        aspect-ratio: 16 / 10;
+      }
+
+      .shot-frame img {
+        object-fit: cover;
       }
 
       .signal-row {
@@ -1783,7 +1833,7 @@
     <div class="signal-row reveal" aria-label="Ania at a glance">
       <div class="signal"><span class="signal-value">3D</span><span class="signal-label">Composition you can direct</span></div>
       <div class="signal"><span class="signal-value">AI</span><span class="signal-label">Images and video in AniaCE</span></div>
-      <div class="signal"><span class="signal-value">PT</span><span class="signal-label">Path-traced finish on WebGPU</span></div>
+      <div class="signal"><span class="signal-value">MCP</span><span class="signal-label">Use your AI with Ania</span></div>
       <div class="signal"><span class="signal-value">MP4</span><span class="signal-label">Frame-exact sequences</span></div>
     </div>
 
@@ -1849,7 +1899,7 @@
             <tr><th scope="row" class="feature">Characters and Motion</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
             <tr><th scope="row" class="feature">Scene, camera views and camera moves</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
             <tr><th scope="row" class="feature">Lights, environments and shadows</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
-            <tr><th scope="row" class="feature">Objects, materials and textures</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row" class="feature">Objects and textures</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
             <tr><th scope="row" class="feature">Media Gallery</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
             <tr><th scope="row" class="feature">Saved scenes</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
             <tr><th scope="row" class="feature">PNG stills and MP4 sequences</th><td class="cell"><span class="yes ce" aria-label="Included">✓</span></td><td class="cell"><span class="yes pro" aria-label="Included">✓</span></td></tr>
@@ -1883,7 +1933,7 @@
           <div class="section-kicker">Inside the sidebar</div>
           <h2>Every panel, <em>section by section.</em></h2>
         </div>
-        <p class="section-lead">The floating sidebar is the instrument panel. Pick a section to see what it does and the three screenshots that show it at work. Sections marked <strong>CE</strong> belong to AniaCE only.</p>
+        <p class="section-lead">The floating sidebar is the instrument panel. Pick a section to see what it does and the screenshots that show it at work. Sections marked <strong>CE</strong> belong to AniaCE only.</p>
       </div>
 
       <div class="tabbar" role="tablist" aria-label="Sidebar sections">
@@ -1920,23 +1970,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/import-01.png" alt="Import panel with its five actions" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Import panel with its five actions</span><code>assets/screenshots/import-01.png</code></span></span>
             </div>
             <figcaption>Import panel with its five actions</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/import-02.png" alt="A model imported with its textures and licence" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">A model imported with its textures and licence</span><code>assets/screenshots/import-02.png</code></span></span>
             </div>
             <figcaption>A model imported with its textures and licence</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/import-03.png" alt="Texture search applied to a surface" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Texture search applied to a surface</span><code>assets/screenshots/import-03.png</code></span></span>
-            </div>
-            <figcaption>Texture search applied to a surface</figcaption>
           </figure>
         </div>
       </article>
@@ -1957,23 +1998,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/characters-01.png" alt="Character controls in the sidebar" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Character controls in the sidebar</span><code>assets/screenshots/characters-01.png</code></span></span>
             </div>
             <figcaption>Character controls in the sidebar</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/characters-02.png" alt="A posed body blocking the shot" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">A posed body blocking the shot</span><code>assets/screenshots/characters-02.png</code></span></span>
             </div>
             <figcaption>A posed body blocking the shot</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/characters-03.png" alt="An imported animation clip playing" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">An imported animation clip playing</span><code>assets/screenshots/characters-03.png</code></span></span>
-            </div>
-            <figcaption>An imported animation clip playing</figcaption>
           </figure>
         </div>
       </article>
@@ -1982,34 +2014,27 @@
         <div class="panel-copy">
           <span class="badge">Both editions</span>
           <h3>Motion</h3>
-          <p>Move things over time. Motion keyframes an object's position, rotation and scale so props, lights and characters travel while the camera shoots — and it works alongside the camera moves in Scene.</p>
+          <p>Give any scene object its own movement over time. Pick one of twelve movement shapes and it follows the object's own axes — a prop sliding across the floor, a car crossing frame, a lamp bobbing or a pendulum swinging.</p>
           <ul class="panel-points">
-            <li><strong>Keyframe</strong> position, rotation and scale.</li>
-            <li><strong>Scrub and preview</strong> the move in the viewport.</li>
-            <li><strong>Moves travel</strong> with the saved scene.</li>
+            <li><strong>Twelve movement shapes</strong> — six directions, plus zigzag, orbit, spiral, bob, sway and pendulum.</li>
+            <li><strong>Local axes</strong> — turn the object and its movement turns with it.</li>
+            <li><strong>Distance, speed and easing</strong> — ease in/out, ping-pong and loop, with the cycle length shown in seconds.</li>
+            <li><strong>Preview one, or play them all</strong> — preview a single object on its own clock, then press Play to run every movement on the timeline.</li>
+            <li><strong>Saved with the scene</strong> — movements appear in MP4 exports; model clips stay in Characters and Objects.</li>
           </ul>
         </div>
         <div class="shots">
           <figure class="shot">
             <div class="shot-frame">
-              <img src="assets/screenshots/motion-01.png" alt="Motion panel for the selected object" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Motion panel for the selected object</span><code>assets/screenshots/motion-01.png</code></span></span>
+              <img src="assets/screenshots/motion-01.png" alt="Motion controls for the selected object" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
             </div>
-            <figcaption>Motion panel for the selected object</figcaption>
+            <figcaption>Motion controls for the selected object</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
-              <img src="assets/screenshots/motion-02.png" alt="Keyframes placed along the timeline" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Keyframes placed along the timeline</span><code>assets/screenshots/motion-02.png</code></span></span>
+              <img src="assets/screenshots/motion-02.png" alt="The twelve movement shapes in the Movement picker" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
             </div>
-            <figcaption>Keyframes placed along the timeline</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/motion-03.png" alt="A moving object previewed in the viewport" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">A moving object previewed in the viewport</span><code>assets/screenshots/motion-03.png</code></span></span>
-            </div>
-            <figcaption>A moving object previewed in the viewport</figcaption>
+            <figcaption>The twelve movement shapes in the Movement picker</figcaption>
           </figure>
         </div>
       </article>
@@ -2030,23 +2055,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/scene-01.png" alt="Camera views and movement presets" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Camera views and movement presets</span><code>assets/screenshots/scene-01.png</code></span></span>
             </div>
             <figcaption>Camera views and movement presets</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/scene-02.png" alt="Movement editor with speed and duration" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Movement editor with speed and duration</span><code>assets/screenshots/scene-02.png</code></span></span>
             </div>
             <figcaption>Movement editor with speed and duration</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/scene-03.png" alt="Framing a take in the viewport" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Framing a take in the viewport</span><code>assets/screenshots/scene-03.png</code></span></span>
-            </div>
-            <figcaption>Framing a take in the viewport</figcaption>
           </figure>
         </div>
       </article>
@@ -2067,23 +2083,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/generate-01.png" alt="Generate panel with mode, prompt and options" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Generate panel with mode, prompt and options</span><code>assets/screenshots/generate-01.png</code></span></span>
             </div>
             <figcaption>Generate panel with mode, prompt and options</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/generate-02.png" alt="Reference slots and first / last frame" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Reference slots and first / last frame</span><code>assets/screenshots/generate-02.png</code></span></span>
             </div>
             <figcaption>Reference slots and first / last frame</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/generate-03.png" alt="A generated result ready to save or animate" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">A generated result ready to save or animate</span><code>assets/screenshots/generate-03.png</code></span></span>
-            </div>
-            <figcaption>A generated result ready to save or animate</figcaption>
           </figure>
         </div>
       </article>
@@ -2104,23 +2111,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/lights-01.png" alt="Environment and HDRI picker" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Environment and HDRI picker</span><code>assets/screenshots/lights-01.png</code></span></span>
             </div>
             <figcaption>Environment and HDRI picker</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/lights-02.png" alt="Sun, ambient and shadow controls" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Sun, ambient and shadow controls</span><code>assets/screenshots/lights-02.png</code></span></span>
             </div>
             <figcaption>Sun, ambient and shadow controls</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/lights-03.png" alt="Scene lights placed in the shot" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Scene lights placed in the shot</span><code>assets/screenshots/lights-03.png</code></span></span>
-            </div>
-            <figcaption>Scene lights placed in the shot</figcaption>
           </figure>
         </div>
       </article>
@@ -2141,23 +2139,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/path-tracing-01.png" alt="Path tracing panel with quality controls" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Path tracing panel with quality controls</span><code>assets/screenshots/path-tracing-01.png</code></span></span>
             </div>
             <figcaption>Path tracing panel with quality controls</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/path-tracing-02.png" alt="A converged path-traced frame" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">A converged path-traced frame</span><code>assets/screenshots/path-tracing-02.png</code></span></span>
             </div>
             <figcaption>A converged path-traced frame</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/path-tracing-03.png" alt="Path-traced export settings" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Path-traced export settings</span><code>assets/screenshots/path-tracing-03.png</code></span></span>
-            </div>
-            <figcaption>Path-traced export settings</figcaption>
           </figure>
         </div>
       </article>
@@ -2177,23 +2166,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/fx-01.png" alt="Fx panel with its effect cards" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Fx panel with its effect cards</span><code>assets/screenshots/fx-01.png</code></span></span>
             </div>
             <figcaption>Fx panel with its effect cards</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/fx-02.png" alt="Water, fog and weather in the shot" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Water, fog and weather in the shot</span><code>assets/screenshots/fx-02.png</code></span></span>
             </div>
             <figcaption>Water, fog and weather in the shot</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/fx-03.png" alt="Lens control and colour filters" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Lens control and colour filters</span><code>assets/screenshots/fx-03.png</code></span></span>
-            </div>
-            <figcaption>Lens control and colour filters</figcaption>
           </figure>
         </div>
       </article>
@@ -2202,11 +2182,10 @@
         <div class="panel-copy">
           <span class="badge">Both editions</span>
           <h3>Objects</h3>
-          <p>The scene's contents live here. Select a component in the list or in the viewport, then edit its transform, its materials and its textures — model materials stay with the model, and every override is saved with the scene.</p>
+          <p>The scene's contents live here. Select a component in the list or in the viewport, then adjust its transform and its texture properties — model textures stay with the model, and every override is saved with the scene.</p>
           <ul class="panel-points">
             <li><strong>Component list</strong> with type, name, position and rotation.</li>
-            <li><strong>Material controls</strong> read from the model itself.</li>
-            <li><strong>Texture properties</strong> per material and slot, with Invert and Reset.</li>
+            <li><strong>Texture properties</strong> — brightness, roughness, metalness, opacity, normal strength, UV scale and more, with Reset All.</li>
             <li><strong>Shadow plane, walkable</strong> and inline object controls.</li>
           </ul>
         </div>
@@ -2214,23 +2193,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/objects-01.png" alt="Components list in the sidebar" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Components list in the sidebar</span><code>assets/screenshots/objects-01.png</code></span></span>
             </div>
             <figcaption>Components list in the sidebar</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
-              <img src="assets/screenshots/objects-02.png" alt="Material and texture controls" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Material and texture controls</span><code>assets/screenshots/objects-02.png</code></span></span>
+              <img src="assets/screenshots/objects-02.png" alt="Texture properties for a selected surface" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
             </div>
-            <figcaption>Material and texture controls</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/objects-03.png" alt="An object selected in the viewport" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">An object selected in the viewport</span><code>assets/screenshots/objects-03.png</code></span></span>
-            </div>
-            <figcaption>An object selected in the viewport</figcaption>
+            <figcaption>Texture properties for a selected surface</figcaption>
           </figure>
         </div>
       </article>
@@ -2251,23 +2221,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/llm-providers-01.png" alt="LLM provider list with the active provider" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">LLM provider list with the active provider</span><code>assets/screenshots/llm-providers-01.png</code></span></span>
             </div>
             <figcaption>LLM provider list with the active provider</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/llm-providers-02.png" alt="Provider card with address and API key" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Provider card with address and API key</span><code>assets/screenshots/llm-providers-02.png</code></span></span>
             </div>
             <figcaption>Provider card with address and API key</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/llm-providers-03.png" alt="Enhance prompt at work in Generate" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Enhance prompt at work in Generate</span><code>assets/screenshots/llm-providers-03.png</code></span></span>
-            </div>
-            <figcaption>Enhance prompt at work in Generate</figcaption>
           </figure>
         </div>
       </article>
@@ -2288,23 +2249,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/media-providers-01.png" alt="Media provider cards" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Media provider cards</span><code>assets/screenshots/media-providers-01.png</code></span></span>
             </div>
             <figcaption>Media provider cards</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/media-providers-02.png" alt="Provider configuration and model list" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Provider configuration and model list</span><code>assets/screenshots/media-providers-02.png</code></span></span>
             </div>
             <figcaption>Provider configuration and model list</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/media-providers-03.png" alt="Options read from the selected provider" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Options read from the selected provider</span><code>assets/screenshots/media-providers-03.png</code></span></span>
-            </div>
-            <figcaption>Options read from the selected provider</figcaption>
           </figure>
         </div>
       </article>
@@ -2325,23 +2277,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/models-downloads-01.png" alt="Ollama library and search" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Ollama library and search</span><code>assets/screenshots/models-downloads-01.png</code></span></span>
             </div>
             <figcaption>Ollama library and search</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/models-downloads-02.png" alt="Model card with tag picker" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Model card with tag picker</span><code>assets/screenshots/models-downloads-02.png</code></span></span>
             </div>
             <figcaption>Model card with tag picker</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/models-downloads-03.png" alt="A download in progress" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">A download in progress</span><code>assets/screenshots/models-downloads-03.png</code></span></span>
-            </div>
-            <figcaption>A download in progress</figcaption>
           </figure>
         </div>
       </article>
@@ -2362,23 +2305,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/media-gallery-01.png" alt="Media Gallery window with thumbnails" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Media Gallery window with thumbnails</span><code>assets/screenshots/media-gallery-01.png</code></span></span>
             </div>
             <figcaption>Media Gallery window with thumbnails</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/media-gallery-02.png" alt="Full-size preview with prompt" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Full-size preview with prompt</span><code>assets/screenshots/media-gallery-02.png</code></span></span>
             </div>
             <figcaption>Full-size preview with prompt</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/media-gallery-03.png" alt="Sending a frame back to the scene" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Sending a frame back to the scene</span><code>assets/screenshots/media-gallery-03.png</code></span></span>
-            </div>
-            <figcaption>Sending a frame back to the scene</figcaption>
           </figure>
         </div>
       </article>
@@ -2399,23 +2333,14 @@
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/saved-01.png" alt="Saved scenes list" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">01</span><span><span class="ph-title">Saved scenes list</span><code>assets/screenshots/saved-01.png</code></span></span>
             </div>
             <figcaption>Saved scenes list</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame">
               <img src="assets/screenshots/saved-02.png" alt="Saving a scene with its title" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">02</span><span><span class="ph-title">Saving a scene with its title</span><code>assets/screenshots/saved-02.png</code></span></span>
             </div>
             <figcaption>Saving a scene with its title</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <img src="assets/screenshots/saved-03.png" alt="Reopening a saved scene" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
-              <span class="shot-placeholder" aria-hidden="true"><span class="num">03</span><span><span class="ph-title">Reopening a saved scene</span><code>assets/screenshots/saved-03.png</code></span></span>
-            </div>
-            <figcaption>Reopening a saved scene</figcaption>
           </figure>
         </div>
       </article>
@@ -2461,6 +2386,31 @@
       <div class="artists-note reveal">
         <span class="artists-note-mark" aria-hidden="true">✳</span>
         <p><strong>Support the 3D artists.</strong> Most models on the stage were made by independent artists and shared for free. Credit them when a free model appears in your AI images and videos — and buy their more powerful models when a shot goes professional.</p>
+      </div>
+
+      <div class="model-credits reveal" id="model-credits">
+        <div class="model-credits-head">
+          <span class="section-kicker">Model credits</span>
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">Creative Commons Attribution 4.0 ↗</a>
+        </div>
+        <p class="model-credits-note">Featured models are used under the CC BY 4.0 license. Follow the model and artist links for the original sources.</p>
+        <ul class="model-credits-list">
+          <li>
+            <a class="model-credits-model" href="https://sketchfab.com/3d-models/ironbound-valkyrie-dc7b8d2a144c4c8eb8937bbf2d1fcc9e" target="_blank" rel="noreferrer" title="Ironbound Valkyrie on Sketchfab">IronBound Valkirie</a>
+            <span>by <a href="https://sketchfab.com/rt699448" target="_blank" rel="noreferrer">iRahulRajput</a></span>
+            <a class="model-credits-cc" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
+          </li>
+          <li>
+            <a class="model-credits-model" href="https://sketchfab.com/3d-models/ancient-temple-185d333942a84565b11087f92a336a79" target="_blank" rel="noreferrer" title="Ancient Temple on Sketchfab">Ancient temple</a>
+            <span>by <a href="https://sketchfab.com/ElinHohler" target="_blank" rel="noreferrer">Ellin</a></span>
+            <a class="model-credits-cc" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
+          </li>
+          <li>
+            <a class="model-credits-model" href="https://sketchfab.com/3d-models/the-third-reich-navy-destoryer-leader-z-56-04d0c0fc5b534516863e7c136f94e0da" target="_blank" rel="noreferrer" title="The Third Reich Navy Destoryer Leader Z-56 on Sketchfab">Destroyer z-56</a>
+            <span>by <a href="https://sketchfab.com/lxyun_2" target="_blank" rel="noreferrer">全斗焕</a></span>
+            <a class="model-credits-cc" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
+          </li>
+        </ul>
       </div>
 
       <div class="cta-panel reveal" id="download">
