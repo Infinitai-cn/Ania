@@ -7,7 +7,7 @@
   <meta name="description" content="Ania is a digital 3D filming stage for AI filmmakers. Direct the shot in a real 3D scene, light it like a set, path-trace it, then generate the image or video from the frame you designed. Two editions: AniaCE, free and open source, and AniaPRO, the full effects stage on the Mac App Store.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ania — The digital 3D filming stage for AI filmmakers">
-  <meta property="og:description" content="Direct the shot. Generate the film. Two editions: AniaCE, free and open source, and AniaPRO, the full effects stage.">
+  <meta property="og:description" content="Direct the shot. Generate the AI film. Two editions: AniaCE, free and open source, and AniaPRO, the full effects stage.">
   <meta property="og:image" content="https://raw.githubusercontent.com/Infinitai-cn/Ania/main/AppIcon.iconset/icon_512x512@2x.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ania — The digital 3D filming stage for AI filmmakers">
@@ -1356,6 +1356,25 @@
 
     /* ---------- Artists note & CTA ---------- */
 
+    .promo-reel {
+      margin-top: clamp(3rem, 6vw, 5rem);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(9, 13, 18, .82);
+    }
+
+    .promo-video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+    }
+
+    .promo-reel + .artists-note {
+      margin-top: 2rem;
+    }
+
     .artists-note {
       margin-top: clamp(4rem, 8vw, 7rem);
       display: flex;
@@ -1816,7 +1835,7 @@
       <span class="hero-fallback-tag" id="hero-placeholder-tag"><i aria-hidden="true"></i>21:9 hero video placeholder · assets/video/hero-21x9.mp4</span>
       <div class="hero-inner">
         <p class="eyebrow">The digital 3D filming stage</p>
-        <h1>Direct the shot.<em>Generate the film.</em></h1>
+        <h1>Direct the shot.<em>Generate the AI film.</em></h1>
         <p class="hero-sub"><strong>Ania is a controllable 3D stage for AI filmmakers.</strong> Block the frame in a real scene, light it like a set, move the camera, path-trace it — then generate the image or the video from the frame you actually designed.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#editions">Explore the editions <span class="arrow" aria-hidden="true">↓</span></a>
@@ -2381,6 +2400,12 @@
         </div>
 
         <p class="compare-caption">Left of the handle: the raw raster plate from Ania. Right of the handle: the AI-generated image of the same plate. Drag the handle, or focus it and use the arrow keys.</p>
+      </div>
+
+      <div class="promo-reel reveal">
+        <video class="promo-video" controls playsinline preload="metadata" poster="assets/video/ania-promo-poster.png" aria-label="Ania promo film">
+          <source src="assets/video/Ania-promo.mp4" type="video/mp4">
+        </video>
       </div>
 
       <div class="artists-note reveal">
