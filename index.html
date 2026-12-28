@@ -319,6 +319,199 @@
       opacity: .8;
     }
 
+    /* ---------- Skill dialog ---------- */
+
+    .skill-dialog[hidden] {
+      display: none;
+    }
+
+    .skill-dialog {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .skill-dialog-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 7, 11, .78);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .skill-dialog-panel {
+      position: relative;
+      width: min(640px, 100%);
+      max-height: calc(100vh - 2.5rem);
+      overflow-y: auto;
+      padding: 1.75rem 1.75rem 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: linear-gradient(160deg, var(--surface-raised), var(--surface));
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+    }
+
+    .skill-dialog-panel h2 {
+      margin: .35rem 0 .5rem;
+      font-size: 1.55rem;
+      letter-spacing: -.02em;
+    }
+
+    .skill-dialog-lead {
+      margin: 0 0 1.1rem;
+      color: var(--ink-soft);
+      font-size: .95rem;
+    }
+
+    .skill-dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .skill-dialog-actions .btn {
+      padding: .75rem 1.2rem;
+      font-size: .88rem;
+    }
+
+    .skill-steps {
+      margin: 0 0 1.1rem;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: .65rem;
+      color: var(--ink-soft);
+      font-size: .92rem;
+    }
+
+    .skill-steps strong {
+      color: var(--ink);
+    }
+
+    .skill-dialog-panel code {
+      padding: .1rem .35rem;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(7, 11, 16, .55);
+      font-family: var(--mono);
+      font-size: .84em;
+      color: var(--ink);
+    }
+
+    .skill-dialog-foot {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: .82rem;
+    }
+
+    .skill-dialog-close {
+      position: absolute;
+      top: .85rem;
+      right: .85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(20, 28, 36, .6);
+      color: var(--ink-soft);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .skill-dialog-close:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    /* ---------- Help dialog ---------- */
+
+    .help-dialog[hidden] {
+      display: none;
+    }
+
+    .help-dialog {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .help-dialog-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 7, 11, .78);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .help-dialog-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: min(1180px, 100%);
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+    }
+
+    .help-dialog-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .7rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(160deg, var(--surface-raised), var(--surface));
+    }
+
+    .help-dialog-bar h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: -.01em;
+    }
+
+    .help-dialog-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(20, 28, 36, .6);
+      color: var(--ink-soft);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .help-dialog-close:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .help-dialog-frame {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      border: 0;
+      background: var(--bg);
+    }
+
     /* ---------- Hero ---------- */
 
     .hero {
@@ -1812,12 +2005,12 @@
         <a href="#editions">Editions</a>
         <a href="#sidebar">Inside the sidebar</a>
         <a href="#gallery">Raster to AI</a>
-        <a href="https://infinitai-cn.github.io/Ania/" target="_blank" rel="noreferrer">Help</a>
+        <a href="docs/index.html" data-help-open>Help</a>
       </nav>
       <div class="header-actions">
         <a class="btn btn-ghost" href="https://github.com/Infinitai-cn/Ania" target="_blank" rel="noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="btn btn-primary" href="https://github.com/Infinitai-cn/Ania/releases/latest" target="_blank" rel="noreferrer">Download AniaCE</a>
-        <a class="btn btn-primary" href="assets/Skills/ania-mcp-spec.zip" download="ania-mcp-spec.zip">Get Ania skill</a>
+        <button class="btn btn-primary" type="button" id="skill-trigger" aria-haspopup="dialog" aria-controls="skill-dialog">Get Ania skill</button>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span></button>
       </div>
     </div>
@@ -2448,7 +2641,7 @@
           <a class="btn btn-teal" href="https://github.com/Infinitai-cn/Ania/releases/latest" target="_blank" rel="noreferrer">Download AniaCE <span class="arrow" aria-hidden="true">↗</span></a>
           <a class="btn btn-primary" href="#" data-placeholder="Mac App Store URL">Get AniaPRO on the Mac App Store <span class="arrow" aria-hidden="true">↗</span></a>
           <div class="cta-links">
-            <a href="https://infinitai-cn.github.io/Ania/" target="_blank" rel="noreferrer">Open Help ↗</a>
+            <a href="docs/index.html" data-help-open>Open Help</a>
             <a href="https://github.com/Infinitai-cn/Ania" target="_blank" rel="noreferrer">View GitHub repo ↗</a>
           </div>
         </div>
@@ -2464,12 +2657,43 @@
     </div>
     <div class="footer-links">
       <a href="https://github.com/Infinitai-cn/Ania" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="https://infinitai-cn.github.io/Ania/" target="_blank" rel="noreferrer">Help</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="eula.html">EULA</a>
+      <a href="docs/index.html" data-help-open>Help</a>
+      <a href="docs/privacy.html">Privacy Policy</a>
+      <a href="docs/eula.html">EULA</a>
       <a href="https://github.com/Infinitai-cn/Ania/releases/latest" target="_blank" rel="noreferrer">AniaCE releases</a>
     </div>
   </footer>
+
+  <div class="help-dialog" id="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-dialog-title" hidden>
+    <div class="help-dialog-backdrop" data-help-close></div>
+    <div class="help-dialog-panel" role="document">
+      <div class="help-dialog-bar">
+        <h2 id="help-dialog-title">Ania Help</h2>
+        <button class="help-dialog-close" type="button" data-help-close aria-label="Close">×</button>
+      </div>
+      <iframe class="help-dialog-frame" id="help-dialog-frame" title="Ania Help" data-src="docs/index.html"></iframe>
+    </div>
+  </div>
+
+  <div class="skill-dialog" id="skill-dialog" role="dialog" aria-modal="true" aria-labelledby="skill-dialog-title" hidden>
+    <div class="skill-dialog-backdrop" data-skill-close></div>
+    <div class="skill-dialog-panel" role="document">
+      <button class="skill-dialog-close" type="button" data-skill-close aria-label="Close">×</button>
+      <div class="section-kicker">Agent skill</div>
+      <h2 id="skill-dialog-title">Ania MCP skill</h2>
+      <p class="skill-dialog-lead">One folder your agent harness loads on demand: the complete Ania MCP specification, a working model-spec template and a JSON-RPC helper script.</p>
+      <div class="skill-dialog-actions">
+        <a class="btn btn-primary" href="assets/Skills/ania-mcp-spec.zip" download="ania-mcp-spec.zip" data-dialog-autofocus>Download ania-mcp-spec.zip</a>
+        <a class="btn btn-glass" href="assets/Skills/ania-mcp-spec/SKILL.md" target="_blank" rel="noreferrer">View SKILL.md <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="skill-steps">
+        <li><strong>Install the skill.</strong> Unzip <code>ania-mcp-spec/</code> into your agent harness's skills folder (for example <code>~/.claude/skills/</code>, or the equivalent for your harness), or upload the zip in your harness's skill manager.</li>
+        <li><strong>Enable the server.</strong> In Ania open <strong>Settings ▸ MCP server</strong> and turn on <strong>Enable MCP server</strong> (and <strong>Allow scene edits</strong> for authoring tools).</li>
+        <li><strong>Connect your agent.</strong> Click <strong>Copy MCP info</strong> to issue a client token and copy the <code>mcpServers</code> JSON snippet with the endpoint and bearer token, then paste it into your agent's MCP configuration. The skill never contains a token.</li>
+      </ol>
+      <p class="skill-dialog-foot">Inside: <code>SKILL.md</code>, <code>references/ania-mcp-spec.md</code>, <code>assets/spec-v1-template.json</code>, <code>scripts/ania_mcp_call.py</code>.</p>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -2604,6 +2828,80 @@
           setPos(50);
         });
       });
+
+      const setupDialog = (dialog, closeSelector, onOpen) => {
+        let returnFocus = null;
+        const focusable = () => Array.from(dialog.querySelectorAll('a[href], button:not([disabled]), iframe'));
+        const open = (trigger) => {
+          returnFocus = trigger || document.activeElement;
+          dialog.hidden = false;
+          document.body.style.overflow = 'hidden';
+          if (onOpen) onOpen();
+          const first = dialog.querySelector('[data-dialog-autofocus]') || focusable()[0];
+          if (first) first.focus();
+        };
+        const close = () => {
+          dialog.hidden = true;
+          document.body.style.overflow = '';
+          if (returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus();
+        };
+        dialog.querySelectorAll(closeSelector).forEach((el) => el.addEventListener('click', close));
+        dialog.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            close();
+            return;
+          }
+          if (event.key !== 'Tab') return;
+          const items = focusable();
+          if (!items.length) return;
+          const firstItem = items[0];
+          const lastItem = items[items.length - 1];
+          if (event.shiftKey && (document.activeElement === firstItem || document.activeElement === dialog)) {
+            event.preventDefault();
+            lastItem.focus();
+          } else if (!event.shiftKey && document.activeElement === lastItem) {
+            event.preventDefault();
+            firstItem.focus();
+          }
+        });
+        return { open, close };
+      };
+
+      const skillDialog = document.getElementById('skill-dialog');
+      const skillTrigger = document.getElementById('skill-trigger');
+      if (skillDialog && skillTrigger) {
+        const skill = setupDialog(skillDialog, '[data-skill-close]');
+        skillTrigger.addEventListener('click', () => skill.open(skillTrigger));
+      }
+
+      const helpDialog = document.getElementById('help-dialog');
+      const helpFrame = document.getElementById('help-dialog-frame');
+      if (helpDialog) {
+        const help = setupDialog(helpDialog, '[data-help-close]', () => {
+          if (helpFrame && !helpFrame.getAttribute('src')) helpFrame.src = helpFrame.dataset.src;
+        });
+        document.querySelectorAll('[data-help-open]').forEach((trigger) => {
+          trigger.addEventListener('click', (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (typeof event.button === 'number' && event.button !== 0) return;
+            event.preventDefault();
+            help.open(trigger);
+          });
+        });
+        if (helpFrame) {
+          helpFrame.addEventListener('load', () => {
+            try {
+              helpFrame.contentDocument.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                  event.preventDefault();
+                  help.close();
+                }
+              });
+            } catch (error) {}
+          });
+        }
+      }
     })();
   </script>
 </body>
